@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mostafa Tarek — Junior Data Analyst &amp; Machine Learning Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Mostafa Tarek — Junior Data Analyst and Statistics &amp; Computer Science graduate from Alexandria University specializing in statistical modeling, time-series forecasting, and end-to-end machine learning pipelines."
+  />
+  <meta name="theme-color" content="#f7f4ed" />
+
+  <!-- ========================================================================
+       Google Fonts:
+       - Space Grotesk (Display headlines & headings)
+       - Source Sans 3 (Clean editorial body copy)
+       - JetBrains Mono (Reserved strictly for metrics, dates & technical tags)
+       ======================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flicker before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mt-portfolio-theme');
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'dark' ? '#12161f' : '#f7f4ed');
+        }
+      } catch (err) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- ========================================================================
+       Embedded Stylesheet (OKLCH Design Tokens, Layout Grid & Motion)
+       ======================================================================== -->
+  <style>
+    /* ----------------------------------------------------------------------
+       1. Design Tokens — Light & Dark Modes (OKLCH Palette)
+       ---------------------------------------------------------------------- */
+    :root,
+    [data-theme='light'] {
+      --bg-canvas: oklch(97.2% 0.008 85);
+      --bg-surface: oklch(99.1% 0.004 85);
+      --bg-surface-featured: oklch(98.4% 0.007 248);
+      --bg-surface-muted: oklch(94.2% 0.011 85);
+      --bg-surface-elevated: oklch(99.4% 0.003 85);
+      --bg-nav: oklch(97.2% 0.008 85 / 0.9);
+
+      --specimen-bg: oklch(20.5% 0.018 250);
+      --specimen-surface: oklch(25.2% 0.02 250);
+      --specimen-border: oklch(34% 0.022 250);
+      --specimen-ink: oklch(96.8% 0.006 85);
+      --specimen-secondary: oklch(82% 0.012 248);
+      --specimen-muted: oklch(68% 0.014 248);
+      --specimen-accent: oklch(72% 0.138 246);
+      --specimen-accent-soft: oklch(72% 0.138 246 / 0.18);
+      --specimen-verify: oklch(75% 0.132 162);
+      --specimen-verify-soft: oklch(75% 0.132 162 / 0.16);
+
+      --ink-primary: oklch(21% 0.016 248);
+      --ink-secondary: oklch(39% 0.016 248);
+      --ink-muted: oklch(50% 0.014 248);
+
+      --border-subtle: oklch(87.5% 0.012 85);
+      --border-strong: oklch(74% 0.018 248);
+
+      --accent-primary: oklch(45% 0.168 252);
+      --accent-primary-hover: oklch(38% 0.175 252);
+      --accent-primary-soft: oklch(45% 0.168 252 / 0.11);
+      --accent-primary-ink: oklch(98.5% 0.005 85);
+
+      --accent-verify: oklch(46% 0.135 162);
+      --accent-verify-soft: oklch(46% 0.135 162 / 0.12);
+
+      --metric-bg: oklch(94.8% 0.01 85);
+      --metric-border: oklch(84% 0.015 85);
+
+      --shadow-card: 0 1px 2px oklch(21% 0.016 248 / 0.05), 0 10px 26px -14px oklch(21% 0.016 248 / 0.1);
+      --shadow-card-hover: 0 6px 16px -4px oklch(21% 0.016 248 / 0.1), 0 20px 36px -16px oklch(21% 0.016 248 / 0.16);
+      --shadow-specimen: 0 16px 40px -16px oklch(16% 0.02 250 / 0.35);
+      --shadow-toast: 0 12px 32px -8px oklch(21% 0.016 248 / 0.22);
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --duration-fast: 140ms;
+      --duration-base: 240ms;
+      --duration-reveal: 560ms;
+
+      color-scheme: light;
+    }
+
+    [data-theme='dark'] {
+      --bg-canvas: oklch(17.5% 0.014 252);
+      --bg-surface: oklch(21.2% 0.016 252);
+      --bg-surface-featured: oklch(23.4% 0.02 250);
+      --bg-surface-muted: oklch(25% 0.018 252);
+      --bg-surface-elevated: oklch(23.8% 0.017 252);
+      --bg-nav: oklch(17.5% 0.014 252 / 0.9);
+
+      --specimen-bg: oklch(13.6% 0.015 252);
+      --specimen-surface: oklch(18.5% 0.018 252);
+      --specimen-border: oklch(34% 0.024 250);
+      --specimen-ink: oklch(95.2% 0.007 85);
+      --specimen-secondary: oklch(80% 0.012 248);
+      --specimen-muted: oklch(65% 0.014 248);
+      --specimen-accent: oklch(71% 0.142 246);
+      --specimen-accent-soft: oklch(71% 0.142 246 / 0.18);
+      --specimen-verify: oklch(74% 0.132 162);
+      --specimen-verify-soft: oklch(74% 0.132 162 / 0.16);
+
+      --ink-primary: oklch(93.8% 0.008 85);
+      --ink-secondary: oklch(79% 0.012 248);
+      --ink-muted: oklch(65% 0.014 248);
+
+      --border-subtle: oklch(30% 0.018 252);
+      --border-strong: oklch(44% 0.022 252);
+
+      --accent-primary: oklch(69% 0.142 246);
+      --accent-primary-hover: oklch(75% 0.138 246);
+      --accent-primary-soft: oklch(69% 0.142 246 / 0.16);
+      --accent-primary-ink: oklch(16% 0.016 252);
+
+      --accent-verify: oklch(73% 0.132 162);
+      --accent-verify-soft: oklch(73% 0.132 162 / 0.15);
+
+      --metric-bg: oklch(18.8% 0.015 252);
+      --metric-border: oklch(33% 0.018 252);
+
+      --shadow-card: 0 1px 2px oklch(8% 0.01 252 / 0.28), 0 10px 28px -14px oklch(8% 0.01 252 / 0.45);
+      --shadow-card-hover: 0 8px 20px -6px oklch(8% 0.01 252 / 0.45), 0 22px 38px -16px oklch(8% 0.01 252 / 0.58);
+      --shadow-specimen: 0 20px 44px -16px oklch(6% 0.01 252 / 0.7);
+      --shadow-toast: 0 14px 36px -8px oklch(6% 0.01 252 / 0.65);
+
+      color-scheme: dark;
+    }
+
+    /* ----------------------------------------------------------------------
+       2. Base Reset, Typography & Browser Surfaces
+       ---------------------------------------------------------------------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    [data-theme='dark'] body {
+      line-height: 1.65;
+      letter-spacing: 0.008em;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      caret-color: var(--accent-primary);
+      transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
+    }
+
+    ::selection {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+      border: 2px solid var(--bg-canvas);
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.22em;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: auto;
+      height: auto;
+      clip: auto;
+      z-index: 60;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-metric {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    /* ----------------------------------------------------------------------
+       3. Reusable Surfaces, Buttons & Tags
+       ---------------------------------------------------------------------- */
+    .surface-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: var(--shadow-card);
+      transition:
+        border-color var(--duration-fast) ease,
+        box-shadow var(--duration-base) var(--ease-out-expo),
+        background-color var(--duration-base) ease;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 0.75rem;
+      padding: 0.72rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition:
+        background-color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease,
+        transform var(--duration-fast) var(--ease-out-expo);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface-muted);
+      border-color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .tech-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.45rem;
+      background-color: var(--bg-surface-muted);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition:
+        border-color var(--duration-fast) ease,
+        color var(--duration-fast) ease,
+        transform var(--duration-fast) var(--ease-out-expo);
+    }
+
+    .tech-tag:hover {
+      border-color: var(--accent-primary);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .metric-badge {
+      background-color: var(--metric-bg);
+      border: 1px solid var(--metric-border);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--duration-fast) ease;
+    }
+
+    /* ----------------------------------------------------------------------
+       4. Sticky Navigation Bar
+       ---------------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-monogram {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 200ms var(--ease-out-expo);
+    }
+
+    .brand-link:hover .brand-monogram {
+      transform: scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      display: none;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-link.is-active {
+      color: var(--accent-primary);
+      background-color: var(--accent-primary-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border-radius: 0.55rem;
+    }
+
+    .nav-cv-desktop {
+      display: none;
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      padding: 1rem;
+    }
+
+    .mobile-drawer[hidden] {
+      display: none;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-drawer .nav-link {
+      display: block;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent-primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 90ms ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub {
+        display: block;
+      }
+
+      .nav-cv-desktop {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ----------------------------------------------------------------------
+       5. Hero Section & Quantitative Specimen Plate
+       ---------------------------------------------------------------------- */
+    .hero-section {
+      padding: 2.25rem 0 4rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-section {
+        padding: 3.25rem 0 5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding: 4rem 0 6rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .hero-copy {
+        grid-column: span 7 / span 7;
+      }
+
+      .hero-specimen {
+        grid-column: span 5 / span 5;
+      }
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .pulse-wrap {
+      position: relative;
+      width: 0.6rem;
+      height: 0.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background-color: var(--accent-verify);
+      animation: pulse-ring 2.4s var(--ease-out-expo) infinite;
+    }
+
+    .pulse-dot {
+      position: relative;
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 999px;
+      background-color: var(--accent-verify);
+    }
+
+    .hero-identity {
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--accent-primary);
+    }
+
+    .hero-title {
+      margin-top: 0.65rem;
+      font-size: clamp(2.55rem, 5.1vw, 4.45rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.032em;
+    }
+
+    .hero-lead {
+      margin-top: 1.25rem;
+      max-width: 63ch;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .hero-ctas {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-links {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .hero-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .hero-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--ink-muted);
+    }
+
+    /* Specimen Card */
+    .specimen-card {
+      background-color: var(--specimen-bg);
+      border: 1px solid var(--specimen-border);
+      border-radius: 1rem;
+      padding: 1.35rem;
+      color: var(--specimen-ink);
+      box-shadow: var(--shadow-specimen);
+    }
+
+    @media (min-width: 640px) {
+      .specimen-card {
+        padding: 1.5rem;
+      }
+    }
+
+    .specimen-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--specimen-border);
+    }
+
+    .specimen-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--specimen-ink);
+    }
+
+    .specimen-sub {
+      font-size: 0.75rem;
+      color: var(--specimen-muted);
+    }
+
+    .specimen-tabs {
+      display: inline-flex;
+      padding: 0.18rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--specimen-border);
+      background-color: var(--specimen-surface);
+      font-size: 0.75rem;
+    }
+
+    .specimen-tab {
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.38rem;
+      font-weight: 500;
+      color: var(--specimen-secondary);
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .specimen-tab.is-active {
+      background-color: var(--specimen-accent);
+      color: oklch(16% 0.016 252);
+    }
+
+    .specimen-metrics {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .specimen-metric-box {
+      border-radius: 0.75rem;
+      border: 1px solid var(--specimen-border);
+      background-color: var(--specimen-surface);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .specimen-metric-label {
+      font-size: 0.7rem;
+      color: var(--specimen-muted);
+      font-weight: 500;
+    }
+
+    .specimen-metric-value {
+      margin-top: 0.2rem;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .specimen-chart-box {
+      margin-top: 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--specimen-border);
+      background-color: var(--specimen-surface);
+      padding: 0.9rem;
+    }
+
+    .specimen-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .specimen-chart-foot {
+      margin-top: 0.5rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--specimen-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+    }
+
+    .horizon-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .horizon-pill {
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.3rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--specimen-muted);
+    }
+
+    .horizon-pill.is-active {
+      background-color: var(--specimen-verify-soft);
+      color: var(--specimen-verify);
+    }
+
+    .specimen-list {
+      margin-top: 1rem;
+    }
+
+    .specimen-row {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--specimen-border);
+    }
+
+    .specimen-row:first-child {
+      border-top: none;
+      padding-top: 0.25rem;
+    }
+
+    .specimen-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .specimen-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ----------------------------------------------------------------------
+       6. Section Layout Cadence, Bento Projects, Skills, Timeline, Contact
+       ---------------------------------------------------------------------- */
+    .section-block {
+      border-top: 1px solid var(--border-subtle);
+      padding: 4.25rem 0 5rem;
+    }
+
+    .section-block--compact {
+      padding: 3.75rem 0 4.25rem;
+    }
+
+    @media (min-width: 1024px) {
+      .section-block {
+        padding: 5.5rem 0 6rem;
+      }
+
+      .section-block--compact {
+        padding: 4.5rem 0 5rem;
+      }
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      margin-top: 0.75rem;
+      max-width: 60ch;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .projects-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .projects-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .filter-controls {
+        align-items: flex-end;
+      }
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .filter-tab {
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .bento-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .span-6 {
+        grid-column: span 6 / span 6;
+      }
+
+      .span-3 {
+        grid-column: span 3 / span 3;
+      }
+    }
+
+    .project-card-shell {
+      height: 100%;
+    }
+
+    .project-card-surface {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      transition:
+        transform var(--duration-base) var(--ease-out-expo),
+        border-color var(--duration-fast) ease,
+        box-shadow var(--duration-base) var(--ease-out-expo);
+    }
+
+    @media (min-width: 640px) {
+      .project-card-surface {
+        padding: 1.75rem;
+      }
+    }
+
+    .project-card-surface.is-featured {
+      background-color: var(--bg-surface-featured);
+      border-color: var(--border-strong);
+    }
+
+    .project-card-shell:hover .project-card-surface,
+    .project-card-shell:focus-within .project-card-surface {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    @media (min-width: 1024px) {
+      .project-card-surface.is-wide {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card-surface.is-wide .project-main {
+        grid-column: span 7 / span 7;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .project-card-surface.is-wide .project-rail {
+        grid-column: span 5 / span 5;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        border-left: 1px solid var(--border-subtle);
+        padding-left: 2rem;
+      }
+    }
+
+    .project-rail {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cat-pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .project-title {
+      margin-top: 1rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .is-featured .project-title {
+      font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+    }
+
+    .project-sub {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .project-dl {
+      margin-top: 1.25rem;
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.9375rem;
+    }
+
+    .project-dl dt {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .project-dl dd {
+      margin-top: 0.25rem;
+      color: var(--ink-secondary);
+    }
+
+    .stack-row {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .metrics-grid {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .is-wide .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .is-wide .metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .project-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .project-actions .btn {
+      flex: 1 1 140px;
+    }
+
+    /* Skills & Certifications Grids */
+    .skills-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .certs-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1024px) {
+      .certs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card-pad {
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card-pad {
+        padding: 1.75rem;
+      }
+    }
+
+    .icon-badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge--verify {
+      background-color: var(--accent-verify-soft);
+      color: var(--accent-verify);
+    }
+
+    /* Timeline */
+    .timeline-list {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2rem;
+      }
+
+      .timeline-left {
+        grid-column: span 4 / span 4;
+      }
+
+      .timeline-right {
+        grid-column: span 8 / span 8;
+      }
+    }
+
+    .bullet-list {
+      margin-top: 1rem;
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .bullet-dot {
+      margin-top: 0.52rem;
+      width: 0.38rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background-color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      padding: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 2.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contact-card {
+        padding: 3rem;
+      }
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .contact-left {
+        grid-column: span 7 / span 7;
+      }
+
+      .contact-right {
+        grid-column: span 5 / span 5;
+      }
+    }
+
+    .contact-box {
+      border-radius: 0.85rem;
+      border: 1px solid var(--metric-border);
+      background-color: var(--metric-bg);
+      padding: 1.35rem;
+    }
+
+    /* Footer & Toast */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 24rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface-elevated);
+      color: var(--ink-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-toast);
+      animation: toast-in 240ms var(--ease-out-expo) both;
+    }
+
+    .toast[hidden] {
+      display: none;
+    }
+
+    .toast.is-success {
+      border-color: var(--accent-verify);
+    }
+
+    /* ----------------------------------------------------------------------
+       7. Keyframes, Progressive Reveals & Reduced Motion
+       ---------------------------------------------------------------------- */
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--duration-reveal) var(--ease-out-expo),
+        transform var(--duration-reveal) var(--ease-out-expo);
+    }
+
+    [data-reveal='pending'] {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    [data-reveal='visible'] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.75;
+      }
+      70% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .filter-card-enter {
+      animation: card-enter 320ms var(--ease-out-expo) both;
+    }
+
+    [data-page-hidden='true'] .pulse-ring {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      [data-reveal],
+      [data-reveal='pending'],
+      [data-reveal='visible'] {
+        opacity: 1;
+        transform: none;
+        transition: opacity 150ms ease;
+      }
+
+      .filter-card-enter,
+      .toast,
+      .pulse-ring {
+        animation: none;
+      }
+
+      .project-card-shell:hover .project-card-surface,
+      .project-card-shell:focus-within .project-card-surface,
+      .tech-tag:hover,
+      .btn-primary:hover,
+      .btn-secondary:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+
+  <!-- ========================================================================
+       Section: Sticky Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Mostafa Tarek — Back to top">
+        <span class="brand-monogram">MT</span>
+        <span class="brand-text">
+          <span class="brand-name">Mostafa Tarek</span>
+          <span class="brand-sub">Data Analyst · Machine Learning</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience &amp; Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-secondary icon-btn"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle Dark / Light theme"
+        >
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <!-- Wired directly to public/Mostafa_Tarek_CV.pdf for standalone local browsing -->
+        <a
+          href="./public/Mostafa_Tarek_CV.pdf"
+          download="Mostafa_Tarek_CV.pdf"
+          class="btn btn-primary btn-sm nav-cv-desktop"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" x2="12" y1="15" y2="3" />
+          </svg>
+          <span>Download CV</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="btn btn-secondary icon-btn mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg id="icon-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg id="icon-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience &amp; Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a
+          href="./public/Mostafa_Tarek_CV.pdf"
+          download="Mostafa_Tarek_CV.pdf"
+          class="btn btn-primary btn-sm"
+          style="margin-top: 0.5rem;"
+        >
+          Download CV
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" style="flex: 1;">
+    <!-- ======================================================================
+         Section: Hero & Quantitative Specimen Plate
+         ====================================================================== -->
+    <section id="top" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="availability-pill">
+              <span class="pulse-wrap" aria-hidden="true">
+                <span class="pulse-ring"></span>
+                <span class="pulse-dot"></span>
+              </span>
+              <span>Available for Junior Data Analyst &amp; ML Roles · Alexandria, Egypt</span>
+            </div>
+
+            <p class="hero-identity">Mostafa Tarek — Junior Data Analyst | Machine Learning</p>
+
+            <h1 class="hero-title">
+              Statistical rigor turned into deployed machine learning systems.
+            </h1>
+
+            <p class="hero-lead">
+              Statistics and Computer Science graduate from Alexandria University trained through the Digital Egypt Youth i-Lance program at NTI. I engineer end-to-end analytical workflows from Python and SQL wrangling to calibrated time-series forecasts and tuned gradient-boosted models.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 7 10 10M17 7v10H7" />
+                </svg>
+              </a>
+
+              <a
+                href="./public/Mostafa_Tarek_CV.pdf"
+                download="Mostafa_Tarek_CV.pdf"
+                class="btn btn-secondary"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            <div class="hero-links">
+              <a
+                href="https://github.com/mostafabahrawy29-creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-inline-link"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/mostafa-bahrawy-054283288"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-inline-link"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="mailto:mostafabahrawy29@gmail.com" class="hero-inline-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>mostafabahrawy29@gmail.com</span>
+              </a>
+
+              <span class="hero-location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Alexandria, Egypt</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- High-Contrast Quantitative Specimen Plate -->
+          <aside class="hero-specimen specimen-card" aria-label="Verified quantitative portfolio highlights">
+            <div class="specimen-header">
+              <div>
+                <h2 class="specimen-title">Quantitative Specimen</h2>
+                <p class="specimen-sub">Alexandria Univ. · NTI i-Lance Track</p>
+              </div>
+              <div class="specimen-tabs" role="group" aria-label="Specimen view selector">
+                <button type="button" class="specimen-tab is-active" data-specimen-mode="forecast" aria-pressed="true">
+                  Forecast
+                </button>
+                <button type="button" class="specimen-tab" data-specimen-mode="record" aria-pressed="false">
+                  Record
+                </button>
+              </div>
+            </div>
+
+            <div id="specimen-forecast-panel">
+              <div class="specimen-metrics">
+                <div class="specimen-metric-box">
+                  <p class="specimen-metric-label">SARIMA Test MAPE</p>
+                  <p class="specimen-metric-value font-mono-metric" style="color: var(--specimen-verify);">0.83%</p>
+                </div>
+                <div class="specimen-metric-box">
+                  <p class="specimen-metric-label">Horizon RMSE</p>
+                  <p class="specimen-metric-value font-mono-metric" style="color: var(--specimen-ink);">178.38 MW</p>
+                </div>
+              </div>
+
+              <div class="specimen-chart-box">
+                <div class="specimen-chart-head">
+                  <span style="color: var(--specimen-secondary);">
+                    PJM Schematic · <span id="specimen-horizon" class="font-mono-metric">t+24h</span>
+                  </span>
+                  <span id="specimen-label" style="color: var(--specimen-accent); font-weight: 600;">
+                    Evening Peak Calibration
+                  </span>
+                </div>
+
+                <svg
+                  viewBox="0 0 360 120"
+                  style="width: 100%; height: 7rem;"
+                  role="img"
+                  aria-label="Schematic representation of PJM electricity demand forecast calibration achieving 0.83 percent MAPE and 178.38 MW RMSE across 121,296 hourly observations"
+                >
+                  <line x1="12" y1="24" x2="348" y2="24" stroke="var(--specimen-border)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="12" y1="56" x2="348" y2="56" stroke="var(--specimen-border)" stroke-width="1" stroke-dasharray="3 4" />
+                  <line x1="12" y1="88" x2="348" y2="88" stroke="var(--specimen-border)" stroke-width="1" />
+
+                  <line
+                    id="specimen-crosshair"
+                    x1="282"
+                    y1="14"
+                    x2="282"
+                    y2="104"
+                    stroke="var(--specimen-verify)"
+                    stroke-width="1"
+                    stroke-dasharray="2 3"
+                  />
+
+                  <path
+                    d="M 16 74 C 52 68, 72 48, 94 48 C 132 48, 152 66, 186 66 C 224 66, 250 30, 282 30 C 308 30, 326 38, 344 38 L 344 58 C 326 58, 308 50, 282 50 C 250 50, 224 84, 186 84 C 152 84, 132 66, 94 66 C 72 66, 52 84, 16 90 Z"
+                    fill="var(--specimen-accent-soft)"
+                  />
+
+                  <path
+                    d="M 16 83 C 52 77, 72 58, 94 58 C 132 58, 152 76, 186 76 C 224 76, 250 41, 282 41 C 308 41, 326 48, 344 48"
+                    fill="none"
+                    stroke="var(--specimen-muted)"
+                    stroke-width="1.5"
+                    stroke-dasharray="4 3"
+                  />
+
+                  <path
+                    d="M 16 82 C 52 76, 72 56, 94 56 C 132 56, 152 74, 186 74 C 224 74, 250 38, 282 38 C 308 38, 326 46, 344 46"
+                    fill="none"
+                    stroke="var(--specimen-accent)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+
+                  <g class="specimen-node" data-point="t6" tabindex="0" role="button" aria-label="Inspect Diurnal Morning Ramp">
+                    <circle cx="94" cy="56" r="13" fill="transparent" />
+                    <circle class="node-dot" cx="94" cy="56" r="3.2" fill="var(--specimen-bg)" stroke="var(--specimen-accent)" stroke-width="2" />
+                  </g>
+                  <g class="specimen-node" data-point="t12" tabindex="0" role="button" aria-label="Inspect Midday Load Inflection">
+                    <circle cx="186" cy="74" r="13" fill="transparent" />
+                    <circle class="node-dot" cx="186" cy="74" r="3.2" fill="var(--specimen-bg)" stroke="var(--specimen-accent)" stroke-width="2" />
+                  </g>
+                  <g class="specimen-node" data-point="t24" tabindex="0" role="button" aria-label="Inspect Evening Peak Calibration">
+                    <circle cx="282" cy="38" r="13" fill="transparent" />
+                    <circle class="node-dot" cx="282" cy="38" r="4.2" fill="var(--specimen-verify)" stroke="var(--specimen-verify)" stroke-width="2" />
+                  </g>
+                  <g class="specimen-node" data-point="t36" tabindex="0" role="button" aria-label="Inspect Short-Term Horizon">
+                    <circle cx="344" cy="46" r="13" fill="transparent" />
+                    <circle class="node-dot" cx="344" cy="46" r="3.2" fill="var(--specimen-bg)" stroke="var(--specimen-accent)" stroke-width="2" />
+                  </g>
+                </svg>
+
+                <div class="specimen-chart-foot">
+                  <span id="specimen-metric" class="font-mono-metric" style="color: var(--specimen-verify);">
+                    0.83% MAPE · 178.38 MW RMSE
+                  </span>
+                  <div class="horizon-pills" role="group" aria-label="Forecast horizon checkpoints">
+                    <button type="button" class="horizon-pill font-mono-metric" data-point="t6">t+6h</button>
+                    <button type="button" class="horizon-pill font-mono-metric" data-point="t12">t+12h</button>
+                    <button type="button" class="horizon-pill font-mono-metric is-active" data-point="t24">t+24h</button>
+                    <button type="button" class="horizon-pill font-mono-metric" data-point="t36">t+36h</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="specimen-record-note" hidden style="margin-top: 1rem;">
+              <p style="font-size: 0.75rem; color: var(--specimen-muted);">
+                Academic &amp; Applied Training Pillars (verified from CV)
+              </p>
+            </div>
+
+            <dl class="specimen-list">
+              <div class="specimen-row">
+                <div class="specimen-row-top">
+                  <dt style="font-size: 0.75rem; font-weight: 500; color: var(--specimen-secondary);">
+                    Flagship Graduation Forecast
+                  </dt>
+                  <dd class="font-mono-metric" style="font-size: 0.875rem; font-weight: 600; color: var(--specimen-ink);">
+                    0.83% MAPE
+                  </dd>
+                </div>
+                <p style="margin-top: 0.15rem; font-size: 0.75rem; color: var(--specimen-muted);">
+                  178.38 MW RMSE across 121,296 PJM hourly observations
+                </p>
+              </div>
+
+              <div class="specimen-row">
+                <div class="specimen-row-top">
+                  <dt style="font-size: 0.75rem; font-weight: 500; color: var(--specimen-secondary);">
+                    NTI i-Lance ML Track
+                  </dt>
+                  <dd class="font-mono-metric" style="font-size: 0.875rem; font-weight: 600; color: var(--specimen-ink);">
+                    120 Hours
+                  </dd>
+                </div>
+                <p style="margin-top: 0.15rem; font-size: 0.75rem; color: var(--specimen-muted);">
+                  90h Machine Learning for Data Analysis + 30h freelancing skills
+                </p>
+              </div>
+
+              <div class="specimen-row">
+                <div class="specimen-row-top">
+                  <dt style="font-size: 0.75rem; font-weight: 500; color: var(--specimen-secondary);">
+                    Summer Data Engineering
+                  </dt>
+                  <dd class="font-mono-metric" style="font-size: 0.875rem; font-weight: 600; color: var(--specimen-ink);">
+                    10,000+ Records
+                  </dd>
+                </div>
+                <p style="margin-top: 0.15rem; font-size: 0.75rem; color: var(--specimen-muted);">
+                  Python &amp; SQL ingestion, EDA, and optimized reporting workflows
+                </p>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section: Selected Case Studies (Filterable Bento Grid)
+         ====================================================================== -->
+    <section id="projects" class="section-block" data-reveal="visible">
+      <div class="container">
+        <div class="projects-head">
+          <div>
+            <h2 class="section-title">Selected Case Studies</h2>
+            <p class="section-desc">
+              Applied statistical modeling, time-series forecasting, and supervised machine learning pipelines with reproducible repositories.
+            </p>
+          </div>
+
+          <div class="filter-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filter projects by discipline">
+              <button type="button" role="tab" aria-selected="true" class="filter-tab is-active" data-filter="All">All</button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Machine Learning">Machine Learning</button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Time Series &amp; Statistics">Time Series &amp; Statistics</button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Data Analysis">Data Analysis</button>
+            </div>
+            <p id="projects-count" class="font-mono-metric" aria-live="polite" style="font-size: 0.75rem; color: var(--ink-muted);">
+              Showing 4 of 4 projects
+            </p>
+          </div>
+        </div>
+
+        <!-- Rendered dynamically by vanilla JS below so category filtering updates bento layout cleanly -->
+        <div id="projects-grid" class="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section: Technical Stack & Methods
+         ====================================================================== -->
+    <section id="skills" class="section-block section-block--compact" data-reveal="visible">
+      <div class="container">
+        <h2 class="section-title">Technical Stack &amp; Methods</h2>
+        <p class="section-desc">
+          Languages, statistical modeling libraries, business intelligence tools, and engineering environments applied across coursework and training.
+        </p>
+
+        <div class="skills-grid">
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" /></svg>
+                </span>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">Languages</h3>
+              </div>
+              <span class="font-mono-metric" style="font-size: 0.75rem; color: var(--ink-muted);">5 tools</span>
+            </div>
+            <p style="margin-top: 0.75rem; max-width: 54ch; font-size: 0.9rem; color: var(--ink-secondary);">
+              Core programming, statistical computing, database querying, and technical typesetting.
+            </p>
+            <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <li class="tech-tag">Python</li>
+              <li class="tech-tag">R</li>
+              <li class="tech-tag">SQL</li>
+              <li class="tech-tag">MATLAB</li>
+              <li class="tech-tag">LaTeX</li>
+            </ul>
+          </div>
+
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+                </span>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">ML &amp; Statistics</h3>
+              </div>
+              <span class="font-mono-metric" style="font-size: 0.75rem; color: var(--ink-muted);">8 tools</span>
+            </div>
+            <p style="margin-top: 0.75rem; max-width: 54ch; font-size: 0.9rem; color: var(--ink-secondary);">
+              Supervised ensembles, hyperparameter search, time-series modeling, and statistical inference.
+            </p>
+            <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <li class="tech-tag">Scikit-Learn</li>
+              <li class="tech-tag">XGBoost</li>
+              <li class="tech-tag">CatBoost</li>
+              <li class="tech-tag">LightGBM</li>
+              <li class="tech-tag">Statsmodels</li>
+              <li class="tech-tag">Optuna</li>
+              <li class="tech-tag">Time Series</li>
+              <li class="tech-tag">Hypothesis Testing</li>
+            </ul>
+          </div>
+
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>
+                </span>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">Data Analysis &amp; BI</h3>
+              </div>
+              <span class="font-mono-metric" style="font-size: 0.75rem; color: var(--ink-muted);">8 tools</span>
+            </div>
+            <p style="margin-top: 0.75rem; max-width: 54ch; font-size: 0.9rem; color: var(--ink-secondary);">
+              Data wrangling, exploratory visualization, business intelligence dashboards, and statistical suites.
+            </p>
+            <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <li class="tech-tag">Pandas</li>
+              <li class="tech-tag">NumPy</li>
+              <li class="tech-tag">Matplotlib</li>
+              <li class="tech-tag">Seaborn</li>
+              <li class="tech-tag">Power BI</li>
+              <li class="tech-tag">Excel</li>
+              <li class="tech-tag">Minitab</li>
+              <li class="tech-tag">SAS</li>
+            </ul>
+          </div>
+
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+                </span>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">Tools &amp; Deployment</h3>
+              </div>
+              <span class="font-mono-metric" style="font-size: 0.75rem; color: var(--ink-muted);">6 tools</span>
+            </div>
+            <p style="margin-top: 0.75rem; max-width: 54ch; font-size: 0.9rem; color: var(--ink-secondary);">
+              Version control, interactive ML app hosting, notebook workflows, and scientific authoring.
+            </p>
+            <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <li class="tech-tag">Git</li>
+              <li class="tech-tag">GitHub</li>
+              <li class="tech-tag">Streamlit</li>
+              <li class="tech-tag">Jupyter</li>
+              <li class="tech-tag">VS Code</li>
+              <li class="tech-tag">Overleaf</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section: Experience & Education Timeline
+         ====================================================================== -->
+    <section id="experience" class="section-block" data-reveal="visible">
+      <div class="container">
+        <h2 class="section-title">Experience &amp; Education</h2>
+        <p class="section-desc">
+          Hands-on machine learning and data analysis training anchored by formal undergraduate study in Statistics and Computer Science.
+        </p>
+
+        <ol class="timeline-list">
+          <li class="surface-panel card-pad">
+            <div class="timeline-grid">
+              <div class="timeline-left">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                  </span>
+                  <span class="font-display" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary);">
+                    Experience
+                  </span>
+                </div>
+                <time class="font-mono-metric" style="display: block; margin-top: 0.85rem; font-size: 0.875rem; font-weight: 600;">
+                  Oct 6, 2026 – Dec 6, 2026
+                </time>
+                <p style="margin-top: 0.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+                  Alexandria, Egypt
+                </p>
+              </div>
+
+              <div class="timeline-right">
+                <h3 style="font-size: 1.35rem; font-weight: 700;">Digital Egypt Youth – i-Lance Program (NTI)</h3>
+                <p style="margin-top: 0.25rem; font-weight: 600; color: var(--accent-primary);">
+                  Machine Learning for Data Analysis – Trainee
+                </p>
+                <ul class="bullet-list">
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span>Enrolled in the Digital Egypt Youth i-Lance program (Ministry of Communications and IT), delivered by the National Telecommunication Institute (NTI) with Creativa: 90 hours of technical Machine Learning for Data Analysis training and 30 hours of freelancing skills.</span></li>
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span>Learned supervised learning, model evaluation, feature engineering, and hyperparameter optimization with Optuna and optimizers.</span></li>
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span>Built and tuned models using Scikit-Learn, XGBoost, CatBoost, and LightGBM through hands-on projects, including a deployed Streamlit ML web app.</span></li>
+                </ul>
+                <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                  <li class="tech-tag">90h ML Training</li>
+                  <li class="tech-tag">30h Freelancing</li>
+                  <li class="tech-tag">Optuna</li>
+                  <li class="tech-tag">XGBoost</li>
+                  <li class="tech-tag">CatBoost</li>
+                  <li class="tech-tag">LightGBM</li>
+                  <li class="tech-tag">Streamlit</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="surface-panel card-pad">
+            <div class="timeline-grid">
+              <div class="timeline-left">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                  </span>
+                  <span class="font-display" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-primary);">
+                    Experience
+                  </span>
+                </div>
+                <time class="font-mono-metric" style="display: block; margin-top: 0.85rem; font-size: 0.875rem; font-weight: 600;">
+                  Aug 2025
+                </time>
+                <p style="margin-top: 0.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+                  Alexandria, Egypt
+                </p>
+              </div>
+
+              <div class="timeline-right">
+                <h3 style="font-size: 1.35rem; font-weight: 700;">Faculty of Science, Alexandria University</h3>
+                <p style="margin-top: 0.25rem; font-weight: 600; color: var(--accent-primary);">
+                  Data Analysis Trainee – Summer Training Program
+                </p>
+                <ul class="bullet-list">
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span>Applied Python and SQL to clean, wrangle, and analyze datasets of 10,000+ records, solving practical data problems.</span></li>
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span>Developed end-to-end analysis workflows (ingestion, EDA, visualization), reducing manual reporting time through optimized queries.</span></li>
+                </ul>
+                <ul style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                  <li class="tech-tag">10,000+ Records</li>
+                  <li class="tech-tag">Python</li>
+                  <li class="tech-tag">SQL</li>
+                  <li class="tech-tag">Ingestion</li>
+                  <li class="tech-tag">EDA</li>
+                  <li class="tech-tag">Visualization</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="surface-panel card-pad">
+            <div class="timeline-grid">
+              <div class="timeline-left">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="icon-badge icon-badge--verify" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+                  </span>
+                  <span class="font-display" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-verify);">
+                    Education
+                  </span>
+                </div>
+                <time class="font-mono-metric" style="display: block; margin-top: 0.85rem; font-size: 0.875rem; font-weight: 600;">
+                  Oct 2022 – Jun 2026
+                </time>
+                <p style="margin-top: 0.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+                  Alexandria, Egypt
+                </p>
+              </div>
+
+              <div class="timeline-right">
+                <h3 style="font-size: 1.35rem; font-weight: 700;">Alexandria University – Faculty of Science</h3>
+                <p style="margin-top: 0.25rem; font-weight: 600; color: var(--accent-primary);">
+                  B.Sc. in Statistics and Computer Science
+                </p>
+                <ul class="bullet-list">
+                  <li class="bullet-item"><span class="bullet-dot" aria-hidden="true"></span><span class="font-mono-metric">CGPA: 2.81 / 4.0</span></li>
+                </ul>
+                <div style="margin-top: 1.25rem;">
+                  <p class="font-display" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);">
+                    Relevant Coursework
+                  </p>
+                  <ul style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                    <li class="tech-tag">Regression</li>
+                    <li class="tech-tag">Time Series</li>
+                    <li class="tech-tag">Multivariate Analysis</li>
+                    <li class="tech-tag">Nonparametric Statistics</li>
+                    <li class="tech-tag">Data Mining</li>
+                    <li class="tech-tag">Database Systems</li>
+                    <li class="tech-tag">Operations Research</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section: Certifications & Languages
+         ====================================================================== -->
+    <section id="certifications" class="section-block section-block--compact" data-reveal="visible">
+      <div class="container">
+        <h2 class="section-title">Certifications &amp; Languages</h2>
+        <p class="section-desc">
+          Continuous coursework across Python, SQL, time-series analysis, and mathematical foundations alongside bilingual communication.
+        </p>
+
+        <div class="certs-grid">
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+              </span>
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">DataCamp</h3>
+                <p style="font-size: 0.75rem; color: var(--ink-muted);">Verified Technical Tracks &amp; Exam</p>
+              </div>
+            </div>
+            <ul style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem; font-weight: 500; color: var(--ink-secondary);">
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>Python</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>Python Exam</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>SQL</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>Time Series Analysis with Python</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>AI Fundamentals</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-panel card-pad">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="icon-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+              </span>
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">365 Data Science</h3>
+                <p style="font-size: 0.75rem; color: var(--ink-muted);">Mathematical &amp; Analytical Foundations</p>
+              </div>
+            </div>
+            <ul style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem; font-weight: 500; color: var(--ink-secondary);">
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>Mathematics for Data Science</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>ChatGPT for Data Science</span></li>
+              <li style="display: flex; align-items: center; gap: 0.6rem;"><span style="color: var(--accent-verify);">&#10003;</span><span>Data Literacy</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-panel card-pad" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="icon-badge icon-badge--verify" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+                </span>
+                <div>
+                  <h3 style="font-size: 1.25rem; font-weight: 700;">Languages</h3>
+                  <p style="font-size: 0.75rem; color: var(--ink-muted);">Working communication proficiencies</p>
+                </div>
+              </div>
+
+              <dl style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="metric-badge" style="display: flex; align-items: center; justify-content: space-between;">
+                  <dt style="font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;">Arabic</dt>
+                  <dd style="font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--accent-primary);">Native</dd>
+                </div>
+                <div class="metric-badge" style="display: flex; align-items: center; justify-content: space-between;">
+                  <dt style="font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;">English</dt>
+                  <dd style="font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--accent-primary);">Intermediate</dd>
+                </div>
+              </dl>
+            </div>
+            <p style="margin-top: 1.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+              Technical documentation, statistical reporting, and collaborative data workflows in Arabic and English.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section: Contact & Direct Actions
+         ====================================================================== -->
+    <section id="contact" class="section-block" data-reveal="visible">
+      <div class="container">
+        <div class="surface-panel contact-card">
+          <div class="contact-grid">
+            <div class="contact-left">
+              <h2 class="section-title">Let&apos;s connect on data &amp; ML work</h2>
+              <p class="section-desc" style="max-width: 58ch;">
+                Open to Junior Data Analyst, Statistical Modeling, and Machine Learning opportunities. Reach out directly by email, phone, or LinkedIn.
+              </p>
+
+              <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                <button type="button" id="copy-email-btn" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span id="copy-email-label">Copy Email</span>
+                </button>
+
+                <a href="mailto:mostafabahrawy29@gmail.com" class="btn btn-secondary">
+                  <span>Send Email</span>
+                </a>
+
+                <a
+                  href="./public/Mostafa_Tarek_CV.pdf"
+                  download="Mostafa_Tarek_CV.pdf"
+                  class="btn btn-secondary"
+                >
+                  <span>Download CV</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-right contact-box">
+              <dl style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                  <dt style="font-size: 0.75rem; color: var(--ink-muted);">Email</dt>
+                  <dd class="font-mono-metric" style="margin-top: 0.15rem; font-size: 0.875rem; font-weight: 600; word-break: break-all;">
+                    mostafabahrawy29@gmail.com
+                  </dd>
+                </div>
+                <div>
+                  <dt style="font-size: 0.75rem; color: var(--ink-muted);">Phone</dt>
+                  <dd style="margin-top: 0.15rem; font-size: 0.875rem; font-weight: 600;">
+                    <a href="tel:+201034560848" class="font-mono-metric" style="text-decoration: underline;">
+                      +20 103 456 0848
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt style="font-size: 0.75rem; color: var(--ink-muted);">Location</dt>
+                  <dd style="margin-top: 0.15rem; font-size: 0.875rem; font-weight: 600;">
+                    Alexandria, Egypt
+                  </dd>
+                </div>
+              </dl>
+
+              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.75rem;">
+                <a
+                  href="https://github.com/mostafabahrawy29-creator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  style="flex: 1;"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/mostafa-bahrawy-054283288"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  style="flex: 1;"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Section: Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong class="font-display" style="color: var(--ink-primary);">Mostafa Tarek</strong>
+        · Junior Data Analyst | Machine Learning · Alexandria, Egypt
+      </p>
+      <a href="#top" class="font-mono-metric" style="font-size: 0.78rem; color: var(--ink-secondary);">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- Accessible Floating Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button type="button" id="toast-dismiss" aria-label="Dismiss notification" style="margin-left: auto; color: var(--ink-muted);">
+      &times;
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       Clean Vanilla JavaScript (Zero Obfuscation, Modular & Editable)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // --------------------------------------------------------------------
+      // 1. Portfolio Projects Data (Extracted verbatim from CV PDF)
+      //    TODO: Paste deployed Live Demo URLs into any project's liveDemoUrl
+      // --------------------------------------------------------------------
+      var PROJECTS = [
+        {
+          id: 'energy-demand-forecasting',
+          title: 'Energy Demand Forecasting – Graduation Project',
+          subtitle: 'Short-Term Electricity Load Modeling on PJM Grid Data',
+          categories: ['Time Series & Statistics'],
+          featured: true,
+          supervision: 'Supervised by Dr. Laila Fatehy',
+          problemAndScale:
+            'Forecasting short-term electricity consumption across 121,296 hourly observations from the PJM grid dataset where diurnal and seasonal load patterns demand strict statistical calibration.',
+          methodology:
+            'Engineered and benchmarked classical SARIMA and Holt-Winters seasonal state-space models across SAS and Python to minimize forecast horizon error.',
+          stack: ['SARIMA', 'Holt-Winters', 'SAS', 'Python'],
+          metrics: [
+            { label: 'MAPE', value: '0.83%' },
+            { label: 'RMSE', value: '178.38 MW' },
+            { label: 'Dataset Scale', value: '121,296 Hourly Obs.' },
+          ],
+          githubUrl: 'https://github.com/mostafabahrawy29-creator/Energy-Consumption-Forecasting',
+          // TODO: Paste deployed dashboard or interactive forecast notebook URL here
+          liveDemoUrl: '',
+        },
+        {
+          id: 'ecommerce-rfm-car-price',
+          title: 'E-Commerce RFM Segmentation & Car Price App',
+          subtitle: 'Behavioral Cohort Analysis & Deployed Pricing Predictor',
+          categories: ['Machine Learning', 'Data Analysis'],
+          featured: false,
+          supervision: null,
+          problemAndScale:
+            'Translating transactional e-commerce purchase logs into actionable customer segments alongside building an accessible regression interface for estimating used-car market prices.',
+          methodology:
+            'Computed Recency, Frequency, and Monetary (RFM) scores in Pandas to segment customer behavior, and trained a Scikit-Learn regression pipeline deployed as an interactive Streamlit ML web app.',
+          stack: ['Python', 'Streamlit', 'Scikit-Learn', 'Pandas'],
+          metrics: [
+            { label: 'Segmentation', value: 'RFM Analysis' },
+            { label: 'Deployment', value: 'Streamlit Web App' },
+          ],
+          githubUrl: 'https://github.com/mostafabahrawy29-creator/RFM-Customer-Segmentation',
+          // TODO: Paste deployed Streamlit Cloud app URL here
+          liveDemoUrl: '',
+        },
+        {
+          id: 'ames-housing-prediction',
+          title: 'Ames Housing Price Prediction',
+          subtitle: 'Gradient-Boosted Tabular Regression Pipeline',
+          categories: ['Machine Learning'],
+          featured: false,
+          supervision: null,
+          problemAndScale:
+            'Predicting residential property sale prices across multi-feature tabular housing attributes containing mixed numeric, ordinal, and categorical signals.',
+          methodology:
+            'Designed structured preprocessing and feature engineering workflows in Pandas, training and comparing CatBoost and XGBoost gradient-boosted ensembles for regression.',
+          stack: ['Python', 'CatBoost', 'XGBoost', 'Pandas'],
+          metrics: [
+            { label: 'Task', value: 'Tabular Regression' },
+            { label: 'Ensembles', value: 'CatBoost + XGBoost' },
+          ],
+          githubUrl: 'https://github.com/mostafabahrawy29-creator/Ames_Housing_Price_Prediction',
+          // TODO: Paste live notebook viewer or prediction demo URL here
+          liveDemoUrl: '',
+        },
+        {
+          id: 'spambase-email-knn',
+          title: 'Spambase Email Classification (KNN)',
+          subtitle: 'Distance-Based Spam Filtering with Feature Scaling',
+          categories: ['Machine Learning'],
+          featured: false,
+          supervision: null,
+          problemAndScale:
+            'Distinguishing unsolicited spam messages from legitimate email across continuous word-frequency and character-frequency features in the Spambase dataset.',
+          methodology:
+            'Standardized feature distributions to protect Euclidean distance geometry and performed systematic k-neighborhood tuning with Scikit-Learn.',
+          stack: ['Python', 'Scikit-Learn', 'Pandas'],
+          metrics: [
+            { label: 'Classifier', value: 'K-Nearest Neighbors' },
+            { label: 'Optimization', value: 'Feature Scaling & k-Tuning' },
+          ],
+          githubUrl: 'https://github.com/mostafabahrawy29-creator/spam-base-KNN-classification',
+          // TODO: Paste interactive demo or evaluation report URL here
+          liveDemoUrl: '',
+        },
+      ];
+
+      var SPECIMEN_POINTS = {
+        t6: { horizon: 't+6h', x: 94, label: 'Diurnal Morning Ramp', metric: 'SARIMA Seasonal AR(1)' },
+        t12: { horizon: 't+12h', x: 186, label: 'Midday Load Inflection', metric: 'Holt-Winters Baseline' },
+        t24: { horizon: 't+24h', x: 282, label: 'Evening Peak Calibration', metric: '0.83% MAPE · 178.38 MW RMSE' },
+        t36: { horizon: 't+36h', x: 344, label: 'Short-Term Horizon', metric: '121,296 PJM Hourly Obs.' },
+      };
+
+      // --------------------------------------------------------------------
+      // 2. Toast Notification Helper
+      // --------------------------------------------------------------------
+      var toastEl = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-message');
+      var toastDismiss = document.getElementById('toast-dismiss');
+      var toastTimer = null;
+
+      function showToast(message, isSuccess) {
+        toastMsg.textContent = message;
+        toastEl.classList.toggle('is-success', Boolean(isSuccess));
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 3400);
+      }
+
+      toastDismiss.addEventListener('click', function () {
+        toastEl.hidden = true;
+      });
+
+      // --------------------------------------------------------------------
+      // 3. Theme Toggle & Persistence
+      // --------------------------------------------------------------------
+      var themeBtn = document.getElementById('theme-toggle');
+      var iconMoon = document.getElementById('icon-moon');
+      var iconSun = document.getElementById('icon-sun');
+
+      function syncThemeUI(theme) {
+        var isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        iconMoon.hidden = isDark;
+        iconSun.hidden = !isDark;
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#12161f' : '#f7f4ed');
+      }
+
+      syncThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+
+      themeBtn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        syncThemeUI(next);
+        try {
+          localStorage.setItem('mt-portfolio-theme', next);
+        } catch (err) {}
+      });
+
+      // --------------------------------------------------------------------
+      // 4. Mobile Menu Drawer, Scroll-Spy & Reading Progress Hairline
+      // --------------------------------------------------------------------
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+
+      mobileToggle.addEventListener('click', function () {
+        var nextOpen = mobileDrawer.hidden;
+        mobileDrawer.hidden = !nextOpen;
+        mobileToggle.setAttribute('aria-expanded', String(nextOpen));
+        iconMenu.hidden = nextOpen;
+        iconClose.hidden = !nextOpen;
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileDrawer.hidden = true;
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          iconMenu.hidden = false;
+          iconClose.hidden = true;
+        });
+      });
+
+      var progressBar = document.getElementById('scroll-progress-bar');
+      var progressFrame = null;
+
+      function updateProgress() {
+        progressFrame = null;
+        var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = scrollable <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / scrollable));
+        progressBar.style.transform = 'scaleX(' + ratio + ')';
+      }
+
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (progressFrame === null) {
+            progressFrame = window.requestAnimationFrame(updateProgress);
+          }
+        },
+        { passive: true }
+      );
+      updateProgress();
+
+      // --------------------------------------------------------------------
+      // 5. Hero Quantitative Specimen Interactions
+      // --------------------------------------------------------------------
+      var forecastPanel = document.getElementById('specimen-forecast-panel');
+      var recordNote = document.getElementById('specimen-record-note');
+      var specimenTabs = document.querySelectorAll('[data-specimen-mode]');
+      var crosshair = document.getElementById('specimen-crosshair');
+      var horizonEl = document.getElementById('specimen-horizon');
+      var labelEl = document.getElementById('specimen-label');
+      var metricEl = document.getElementById('specimen-metric');
+
+      specimenTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-specimen-mode');
+          var showForecast = mode === 'forecast';
+          forecastPanel.hidden = !showForecast;
+          recordNote.hidden = showForecast;
+          specimenTabs.forEach(function (btn) {
+            var active = btn === tab;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+
+      function setHorizonPoint(pointId) {
+        var data = SPECIMEN_POINTS[pointId];
+        if (!data) return;
+        crosshair.setAttribute('x1', String(data.x));
+        crosshair.setAttribute('x2', String(data.x));
+        horizonEl.textContent = data.horizon;
+        labelEl.textContent = data.label;
+        metricEl.textContent = data.metric;
+
+        document.querySelectorAll('.horizon-pill').forEach(function (pill) {
+          pill.classList.toggle('is-active', pill.getAttribute('data-point') === pointId);
+        });
+
+        document.querySelectorAll('.specimen-node').forEach(function (node) {
+          var selected = node.getAttribute('data-point') === pointId;
+          var dot = node.querySelector('.node-dot');
+          if (dot) {
+            dot.setAttribute('r', selected ? '4.2' : '3.2');
+            dot.setAttribute('fill', selected ? 'var(--specimen-verify)' : 'var(--specimen-bg)');
+            dot.setAttribute('stroke', selected ? 'var(--specimen-verify)' : 'var(--specimen-accent)');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-point]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setHorizonPoint(el.getAttribute('data-point'));
+        });
+        if (el.classList.contains('specimen-node')) {
+          el.addEventListener('mouseenter', function () {
+            setHorizonPoint(el.getAttribute('data-point'));
+          });
+          el.addEventListener('focus', function () {
+            setHorizonPoint(el.getAttribute('data-point'));
+          });
+        }
+      });
+
+      // --------------------------------------------------------------------
+      // 6. Projects Filter & Bento Renderer
+      // --------------------------------------------------------------------
+      var projectsGrid = document.getElementById('projects-grid');
+      var projectsCount = document.getElementById('projects-count');
+      var filterTabs = document.querySelectorAll('[data-filter]');
+
+      function getBentoClasses(index, total) {
+        if (total === 1) return { span: 'span-6', wide: true };
+        if (total === 2) return { span: 'span-3', wide: false };
+        if (total === 3) {
+          return index === 0 ? { span: 'span-6', wide: true } : { span: 'span-3', wide: false };
+        }
+        return index === 0 || index === 3
+          ? { span: 'span-6', wide: true }
+          : { span: 'span-3', wide: false };
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderProjects(category) {
+        var list =
+          category === 'All'
+            ? PROJECTS
+            : PROJECTS.filter(function (p) {
+                return p.categories.indexOf(category) !== -1;
+              });
+
+        projectsCount.textContent = 'Showing ' + list.length + ' of ' + PROJECTS.length + ' projects';
+
+        projectsGrid.innerHTML = list
+          .map(function (project, index) {
+            var layout = getBentoClasses(index, list.length);
+            var hasDemo = Boolean(project.liveDemoUrl && project.liveDemoUrl.trim());
+            var surfaceClasses = [
+              'project-card-surface',
+              layout.wide ? 'is-wide' : '',
+              project.featured ? 'is-featured' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            var categoriesHtml = project.categories
+              .map(function (cat) {
+                return '<span class="cat-pill">' + escapeHtml(cat) + '</span>';
+              })
+              .join('');
+
+            var stackHtml = project.stack
+              .map(function (tech) {
+                return '<span class="tech-tag">' + escapeHtml(tech) + '</span>';
+              })
+              .join('');
+
+            var metricsHtml = project.metrics
+              .map(function (m, idx) {
+                var valueStyle =
+                  project.featured && idx === 0
+                    ? 'color: var(--accent-verify); font-size: 1.15rem;'
+                    : project.featured && idx < 2
+                    ? 'font-size: 1.15rem;'
+                    : 'font-size: 0.95rem;';
+                return (
+                  '<div class="metric-badge">' +
+                  '<dt style="font-family: var(--font-body); font-size: 0.72rem; color: var(--ink-muted);">' +
+                  escapeHtml(m.label) +
+                  '</dt>' +
+                  '<dd class="font-mono-metric" style="margin-top: 0.2rem; font-weight: 600; ' +
+                  valueStyle +
+                  '">' +
+                  escapeHtml(m.value) +
+                  '</dd>' +
+                  '</div>'
+                );
+              })
+              .join('');
+
+            var demoBtnHtml = hasDemo
+              ? '<a href="' +
+                escapeHtml(project.liveDemoUrl) +
+                '" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Demo</a>'
+              : '<button type="button" class="btn btn-secondary btn-sm pending-demo-btn" data-project="' +
+                escapeHtml(project.title) +
+                '" style="opacity: 0.85;" title="TODO: Add liveDemoUrl inside portfolio-standalone.html">Demo Pending</button>';
+
+            return (
+              '<div class="filter-card-enter ' +
+              layout.span +
+              '" style="animation-delay:' +
+              Math.min(index * 55, 165) +
+              'ms;">' +
+              '<article class="project-card-shell">' +
+              '<div class="' +
+              surfaceClasses +
+              '">' +
+              '<div class="project-main">' +
+              '<div>' +
+              '<div class="project-meta-top">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">' +
+              categoriesHtml +
+              '</div>' +
+              (project.supervision
+                ? '<span style="font-size:0.75rem;color:var(--ink-muted);">' +
+                  escapeHtml(project.supervision) +
+                  '</span>'
+                : '') +
+              '</div>' +
+              '<h3 class="project-title">' +
+              escapeHtml(project.title) +
+              '</h3>' +
+              '<p class="project-sub">' +
+              escapeHtml(project.subtitle) +
+              '</p>' +
+              '<dl class="project-dl">' +
+              '<div><dt>Problem &amp; Dataset Scale</dt><dd>' +
+              escapeHtml(project.problemAndScale) +
+              '</dd></div>' +
+              '<div><dt>Methodology &amp; Pipeline</dt><dd>' +
+              escapeHtml(project.methodology) +
+              '</dd></div>' +
+              '</dl>' +
+              '</div>' +
+              '<div class="stack-row" aria-label="Technical stack">' +
+              stackHtml +
+              '</div>' +
+              '</div>' +
+              '<div class="project-rail">' +
+              '<div>' +
+              '<p class="font-display" style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);">Verified Evaluation &amp; Scope</p>' +
+              '<dl class="metrics-grid">' +
+              metricsHtml +
+              '</dl>' +
+              '</div>' +
+              '<div class="project-actions">' +
+              '<a href="' +
+              escapeHtml(project.githubUrl) +
+              '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Code</a>' +
+              demoBtnHtml +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '</article>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        projectsGrid.querySelectorAll('.pending-demo-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var title = btn.getAttribute('data-project');
+            showToast('Live demo URL for "' + title + '" is pending — paste URL in portfolio-standalone.html (TODO).', false);
+          });
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var selected = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (btn) {
+            var active = btn === tab;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+          renderProjects(selected);
+        });
+      });
+
+      renderProjects('All');
+
+      // --------------------------------------------------------------------
+      // 7. One-Click Email Copy + Toast Feedback
+      // --------------------------------------------------------------------
+      var copyEmailBtn = document.getElementById('copy-email-btn');
+      var copyEmailLabel = document.getElementById('copy-email-label');
+      var emailAddress = 'mostafabahrawy29@gmail.com';
+      var copyResetTimer = null;
+
+      copyEmailBtn.addEventListener('click', function () {
+        function confirmCopy() {
+          copyEmailLabel.textContent = 'Email Copied';
+          showToast('Copied ' + emailAddress + ' to clipboard', true);
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyEmailLabel.textContent = 'Copy Email';
+          }, 2600);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailAddress).then(confirmCopy).catch(function () {
+            showToast('Email: ' + emailAddress, false);
+          });
+        } else {
+          var helper = document.createElement('textarea');
+          helper.value = emailAddress;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'absolute';
+          helper.style.left = '-9999px';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+          confirmCopy();
+        }
+      });
+
+      // --------------------------------------------------------------------
+      // 8. Progressive Scroll Reveal & Page Visibility Pause
+      // --------------------------------------------------------------------
+      function syncVisibility() {
+        document.documentElement.setAttribute('data-page-hidden', document.hidden ? 'true' : 'false');
+      }
+      syncVisibility();
+      document.addEventListener('visibilitychange', syncVisibility);
+
+      var reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && typeof IntersectionObserver !== 'undefined') {
+        var revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+        );
+
+        document.querySelectorAll('[data-reveal]').forEach(function (section) {
+          var rect = section.getBoundingClientRect();
+          if (rect.top >= window.innerHeight * 0.92) {
+            section.setAttribute('data-reveal', 'pending');
+            revealObserver.observe(section);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

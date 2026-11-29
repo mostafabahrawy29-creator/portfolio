@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* ==========================================================================
+   Base Typography, Browser Surfaces & Accessibility Defaults
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Perceptual compensation for light text on dark surfaces */
+  [data-theme='dark'] body {
+    line-height: 1.65;
+    letter-spacing: 0.008em;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    caret-color: var(--accent-primary);
+    transition:
+      background-color var(--duration-base) ease,
+      color var(--duration-base) ease;
+  }
+
+  /* Theme browser selection and scrollbar surfaces directly from palette */
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--accent-primary-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-muted);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Semantic Surface, Typography & Interactive Classes
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Reserved strictly for quantitative evaluation metrics, dates, and technical tags */
+.font-mono-metric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    background-color var(--duration-base) ease;
+}
+
+/* Hover physics act on inner card surface while preserving outer pointer box */
+.project-card-shell {
+  position: relative;
+}
+
+.project-card-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    background-color var(--duration-base) ease;
+}
+
+.project-card-shell:hover .project-card-surface,
+.project-card-shell:focus-within .project-card-surface {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.metric-badge {
+  background-color: var(--metric-bg);
+  border: 1px solid var(--metric-border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.project-card-shell:hover .metric-badge {
+  border-color: var(--border-strong);
+}
+
+.tech-tag {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.tech-tag:hover {
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
+   Authored Motion Grammar:
+   - Scroll reveals (visible by default, progressive reveal on scroll)
+   - SVG trajectory path draw & interactive calibration crosshair
+   - Filter card stagger & toast arrival
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+}
+
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes curve-draw {
+  from {
+    stroke-dashoffset: 440;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.specimen-curve-draw {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 0;
+  animation: curve-draw 850ms var(--ease-out-expo) both;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filter-card-enter {
+  animation: card-enter 320ms var(--ease-out-expo) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 240ms var(--ease-out-expo) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.availability-pulse {
+  animation: pulse-ring 2.4s var(--ease-out-expo) infinite;
+}
+
+/* Pause ambient pulse when tab is hidden or offscreen */
+[data-page-hidden='true'] .availability-pulse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal='pending'],
+  [data-reveal='visible'] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+
+  .specimen-curve-draw,
+  .filter-card-enter,
+  .toast-enter {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .project-card-shell:hover .project-card-surface,
+  .project-card-shell:focus-within .project-card-surface,
+  .tech-tag:hover,
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-secondary:hover,
+  .btn-secondary:active {
+    transform: none;
+  }
+
+  .availability-pulse {
+    animation: none;
+    opacity: 0.35;
+  }
+}
