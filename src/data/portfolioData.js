@@ -15,7 +15,7 @@ export const PROFILE = {
   phoneHref: 'tel:+201034560848',
   email: 'mostafabahrawy29@gmail.com',
   emailHref: 'mailto:mostafabahrawy29@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/in/mostafa-bahrawy-054283288',
+  linkedinUrl: 'https://www.linkedin.com/in/mostafa-tarek-mohamed-hassan-054283288',
   githubUrl: 'https://github.com/mostafabahrawy29-creator',
   cvPath: '/cv.pdf',
   cvDownloadName: 'Mostafa_Tarek_CV.pdf',
