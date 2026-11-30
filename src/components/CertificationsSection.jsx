@@ -1,6 +1,7 @@
 import { Award, CheckCircle2, Globe } from 'lucide-react';
 import { CERTIFICATIONS, SPOKEN_LANGUAGES } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
+import { TiltCard } from './TiltCard';
 
 /**
  * Certifications & Languages Section — DataCamp, 365 Data Science, and Language proficiencies.
@@ -35,9 +36,9 @@ export function CertificationsSection() {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Certification Providers */}
           {CERTIFICATIONS.map((cert, index) => (
-            <div
+            <TiltCard
               key={cert.provider}
-              className="surface-panel surface-panel-interactive reveal-item rounded-2xl p-6 sm:p-7 lg:col-span-4"
+              className="surface-panel reveal-item rounded-2xl p-6 sm:p-7 lg:col-span-4"
               style={{ '--reveal-i': index }}
             >
               <div className="flex items-center gap-3">
@@ -80,12 +81,12 @@ export function CertificationsSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </TiltCard>
           ))}
 
           {/* Languages Card */}
-          <div
-            className="surface-panel surface-panel-interactive reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-4"
+          <TiltCard
+            className="surface-panel reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-4"
             style={{ '--reveal-i': CERTIFICATIONS.length }}
           >
             <div>
@@ -139,7 +140,7 @@ export function CertificationsSection() {
             <p className="mt-5 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
               Technical documentation, statistical reporting, and collaborative data workflows in Arabic and English.
             </p>
-          </div>
+          </TiltCard>
         </div>
       </div>
     </section>

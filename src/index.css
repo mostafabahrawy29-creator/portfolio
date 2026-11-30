@@ -427,6 +427,78 @@
   animation-play-state: paused;
 }
 
+/* ==========================================================================
+   Mouse Spotlight / Cursor Glow Overlay
+   Updated by JS: --mouse-x and --mouse-y on :root
+   ========================================================================== */
+
+#mouse-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    var(--spotlight-fill, oklch(72% 0.18 55 / 0.07)) 0%,
+    transparent 70%
+  );
+  transition: background 60ms linear;
+}
+
+[data-theme='dark'] #mouse-spotlight {
+  --spotlight-fill: oklch(72% 0.18 55 / 0.1);
+}
+
+/* ==========================================================================
+   3D Tilt Card Base — transform-style so children appear in 3D space
+   ========================================================================== */
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Contact Form Inputs */
+.contact-input {
+  width: 100%;
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  color: var(--ink-primary);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+  outline: none;
+}
+
+.contact-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+.contact-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px oklch(from var(--accent-primary) l c h / 0.18);
+  background-color: var(--bg-surface);
+}
+
+.contact-input:focus-visible {
+  outline: none;
+}
+
+textarea.contact-input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ==========================================================================
+   Reduced Motion — disable everything
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -473,5 +545,14 @@
   .blob-4,
   .avatar-ring {
     animation: none;
+  }
+
+  .tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #mouse-spotlight {
+    display: none;
   }
 }

@@ -1,4 +1,5 @@
 import { ExternalLink, Github, Info } from 'lucide-react';
+import { useTilt } from '../hooks/useTilt';
 
 /**
  * Case-Study Bento Card
@@ -8,11 +9,18 @@ import { ExternalLink, Github, Info } from 'lucide-react';
 export function ProjectCard({ project, spanClass, isWide, onPendingDemo }) {
   const hasLiveDemo = Boolean(project.liveDemoUrl && project.liveDemoUrl.trim());
   const isFeatured = Boolean(project.featured);
+  const { ref: tiltRef, handleMouseMove, handleMouseLeave } = useTilt({
+    max: isWide ? 10 : 14,
+    scale: 1.025,
+  });
 
   return (
     <article className={`project-card-shell ${spanClass}`}>
       <div
-        className={`project-card-surface flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7 ${
+        ref={tiltRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className={`project-card-surface tilt-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7 ${
           isWide ? 'lg:grid lg:grid-cols-12 lg:gap-8' : ''
         }`}
         style={{

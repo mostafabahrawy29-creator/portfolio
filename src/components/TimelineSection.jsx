@@ -1,6 +1,7 @@
 import { Briefcase, GraduationCap, MapPin } from 'lucide-react';
 import { TIMELINE_ENTRIES } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
+import { TiltCard } from './TiltCard';
 
 /**
  * Experience & Education Timeline — Chronological record of practical training
@@ -39,9 +40,9 @@ export function TimelineSection() {
             const Icon = isEducation ? GraduationCap : Briefcase;
 
             return (
-              <li
+              <TiltCard
                 key={entry.id}
-                className="surface-panel surface-panel-interactive reveal-item rounded-2xl p-6 sm:p-7"
+                className="surface-panel reveal-item rounded-2xl p-6 sm:p-7"
                 style={{ '--reveal-i': index }}
               >
                 <div className="grid gap-5 lg:grid-cols-12 lg:gap-8">
@@ -155,7 +156,7 @@ export function TimelineSection() {
                     )}
                   </div>
                 </div>
-              </li>
+              </TiltCard>
             );
           })}
         </ol>

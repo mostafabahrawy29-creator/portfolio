@@ -1,6 +1,7 @@
 import { Code2, DatabaseZap, LineChart, Wrench } from 'lucide-react';
 import { SKILL_GROUPS } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
+import { TiltCard } from './TiltCard';
 
 const GROUP_ICONS = {
   languages: Code2,
@@ -43,9 +44,9 @@ export function SkillsSection() {
           {SKILL_GROUPS.map((group, index) => {
             const Icon = GROUP_ICONS[group.id] ?? Code2;
             return (
-              <div
+              <TiltCard
                 key={group.id}
-                className="surface-panel surface-panel-interactive reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                className="surface-panel reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7"
                 style={{ '--reveal-i': index }}
               >
                 <div>
@@ -95,7 +96,7 @@ export function SkillsSection() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </TiltCard>
             );
           })}
         </div>

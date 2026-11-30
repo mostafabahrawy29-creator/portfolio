@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { Hero } from './components/Hero';
@@ -22,6 +22,12 @@ export default function App() {
   const toastTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
 
+  // Mouse spotlight — update --mouse-x/--mouse-y CSS vars on :root
+  const handleMouseMove = useCallback((e) => {
+    document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+    document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+  }, []);
+
   const showToast = (message, variant = 'success') => {
     setToast({ message, variant });
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -39,12 +45,14 @@ export default function App() {
     };
     syncVisibility();
     document.addEventListener('visibilitychange', syncVisibility);
+    document.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
       document.removeEventListener('visibilitychange', syncVisibility);
+      document.removeEventListener('mousemove', handleMouseMove);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
-  }, []);
+  }, [handleMouseMove]);
 
   const handleCopyEmail = async () => {
     try {
@@ -79,6 +87,9 @@ export default function App() {
 
   return (
     <div className="relative isolate min-h-screen flex flex-col">
+      {/* Mouse Spotlight Overlay */}
+      <div id="mouse-spotlight" aria-hidden="true" />
+
       {/* Ambient Floating Blobs Backdrop — Tuned for Light & Dark Modes */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="blob blob-1" style={{ top: '-12%', left: '-8%' }} />
