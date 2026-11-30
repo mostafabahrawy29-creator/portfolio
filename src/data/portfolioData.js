@@ -49,90 +49,114 @@ export const PROJECT_CATEGORIES = [
 ];
 
 export const PROJECTS = [
+  // ─── 1 ── FEATURED ────────────────────────────────────────────────────────
   {
     id: 'energy-demand-forecasting',
-    title: 'Energy Demand Forecasting – Graduation Project',
-    subtitle: 'Short-Term Electricity Load Modeling on PJM Grid Data',
+    title: 'Energy Consumption Forecasting – Graduation Project',
+    subtitle: 'SARIMA · Holt-Winters · 121,296 Hourly PJM Grid Observations',
     categories: ['Time Series & Statistics'],
     featured: true,
     supervision: 'Supervised by Dr. Laila Fatehy',
     problemAndScale:
-      'Forecasting short-term electricity consumption across 121,296 hourly observations from the PJM grid dataset where diurnal and seasonal load patterns demand strict statistical calibration.',
+      'Modeled short-term electricity load on 121,296 hourly observations from the PJM AEP grid dataset to support both short-term balancing and long-term forecasting under diurnal and seasonal demand patterns.',
     methodology:
-      'Engineered and benchmarked classical SARIMA and Holt-Winters seasonal state-space models across SAS and Python to minimize forecast horizon error.',
+      'Developed a SARIMA time-series model in Python and SAS, benchmarked against Holt-Winters seasonal state-space decomposition, with rigorous residual diagnostics and forecast-horizon evaluation.',
     stack: ['SARIMA', 'Holt-Winters', 'SAS', 'Python'],
     metrics: [
       { label: 'MAPE', value: '0.83%' },
       { label: 'RMSE', value: '178.38 MW' },
-      { label: 'Dataset Scale', value: '121,296 Hourly Obs.' },
+      { label: 'Observations', value: '121,296 Hourly' },
     ],
-    // Extracted verbatim from CV PDF hyperlink annotation
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Energy-Consumption-Forecasting',
-    // TODO: Paste deployed dashboard or interactive forecast notebook URL here when published
-    liveDemoUrl: '',
+    liveDemoUrl: '', // TODO: paste deployed notebook / dashboard URL when published
   },
+
+  // ─── 2 ───────────────────────────────────────────────────────────────────
   {
-    id: 'ecommerce-rfm-car-price',
-    title: 'E-Commerce RFM Segmentation & Car Price App',
-    subtitle: 'Behavioral Cohort Analysis & Deployed Pricing Predictor',
+    id: 'higgs-boson-classification',
+    title: 'Higgs Boson Signal vs. Background Classification',
+    subtitle: 'XGBoost · CatBoost · 250,000 ATLAS Collision Events · AMS 3.7644',
+    categories: ['Machine Learning'],
+    featured: false,
+    supervision: null,
+    problemAndScale:
+      'Binary classification on 250,000 simulated ATLAS collision events to detect Higgs boson decays, handling −999.0 structural missingness and engineering 26 physics-informed kinematic features (56 total).',
+    methodology:
+      'Trained class-balanced gradient-boosted ensembles (70% tuned XGBoost + 30% CatBoost) with 5-fold out-of-fold threshold optimization and TreeSHAP explainability.',
+    stack: ['Python', 'XGBoost', 'CatBoost', 'Scikit-Learn', 'SHAP'],
+    metrics: [
+      { label: 'Holdout AMS', value: '3.7644' },
+      { label: 'ROC-AUC', value: '0.9029' },
+      { label: 'Dataset', value: '250,000 Events' },
+    ],
+    githubUrl: 'https://github.com/mostafabahrawy29-creator',
+    liveDemoUrl: '', // TODO: paste GitHub repo link when published
+  },
+
+  // ─── 3 ───────────────────────────────────────────────────────────────────
+  {
+    id: 'ecommerce-rfm-segmentation',
+    title: 'E-Commerce RFM Customer Segmentation',
+    subtitle: 'K-Means · Hierarchical · DBSCAN · Streamlit BI Dashboard · £8.74M Revenue',
     categories: ['Machine Learning', 'Data Analysis'],
     featured: false,
     supervision: null,
     problemAndScale:
-      'Translating transactional e-commerce purchase logs into actionable customer segments alongside building an accessible regression interface for estimating used-car market prices.',
+      'Analyzed 541,909 Online Retail transactions (391,153 valid records, £8.74M net revenue across 4,334 customers) using RFM quantile scoring and Pareto analysis — 21.4% of SKUs generating 80% of revenue.',
     methodology:
-      'Computed Recency, Frequency, and Monetary (RFM) scores in Pandas to segment customer behavior, and trained a Scikit-Learn regression pipeline deployed as an interactive Streamlit ML web app.',
-    stack: ['Python', 'Streamlit', 'Scikit-Learn', 'Pandas'],
+      'Benchmarked K-Means (k=4), Hierarchical (Ward), and DBSCAN clustering to identify customer personas (VIP Champions driving 64.14% of revenue) and deployed an interactive Streamlit BI dashboard.',
+    stack: ['Python', 'Pandas', 'Scikit-Learn', 'Streamlit', 'Plotly'],
     metrics: [
-      { label: 'Segmentation', value: 'RFM Analysis' },
-      { label: 'Deployment', value: 'Streamlit Web App' },
+      { label: 'Transactions', value: '541,909' },
+      { label: 'VIP Revenue Share', value: '64.14%' },
+      { label: 'Net Revenue', value: '£8.74M' },
     ],
-    // Extracted verbatim from CV PDF hyperlink annotation
     githubUrl: 'https://github.com/mostafabahrawy29-creator/RFM-Customer-Segmentation',
-    // TODO: Paste your deployed Streamlit Cloud app URL here (e.g., https://your-app.streamlit.app)
-    liveDemoUrl: '',
+    liveDemoUrl: '', // TODO: paste Streamlit Cloud URL when deployed
   },
+
+  // ─── 4 ───────────────────────────────────────────────────────────────────
   {
     id: 'ames-housing-prediction',
     title: 'Ames Housing Price Prediction',
-    subtitle: 'Gradient-Boosted Tabular Regression Pipeline',
+    subtitle: 'Ridge · XGBoost · LightGBM · CatBoost · Optuna · 1,460 Homes',
     categories: ['Machine Learning'],
     featured: false,
     supervision: null,
     problemAndScale:
-      'Predicting residential property sale prices across multi-feature tabular housing attributes containing mixed numeric, ordinal, and categorical signals.',
+      'Built a modular ML regression pipeline (ColumnTransformer, domain composite features, Mutual Information selection) across 1,460 homes, benchmarking 6 Optuna-tuned models (Ridge, SVR, KNN, XGBoost, LightGBM, CatBoost).',
     methodology:
-      'Designed structured preprocessing and feature engineering workflows in Pandas, training and comparing CatBoost and XGBoost gradient-boosted ensembles for regression.',
-    stack: ['Python', 'CatBoost', 'XGBoost', 'Pandas'],
+      'Selected L2-regularized Ridge Regression as the top model with minimal 0.0228 overfitting gap, achieving 0.9239 Test R² and 0.1138 Log-RMSE ($18,653 RMSE).',
+    stack: ['Python', 'Scikit-Learn', 'XGBoost', 'CatBoost', 'LightGBM', 'Optuna'],
     metrics: [
-      { label: 'Task', value: 'Tabular Regression' },
-      { label: 'Ensembles', value: 'CatBoost + XGBoost' },
+      { label: 'Test R²', value: '0.9239' },
+      { label: 'Log-RMSE', value: '0.1138' },
+      { label: 'RMSE', value: '$18,653' },
     ],
-    // Extracted verbatim from CV PDF hyperlink annotation
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Ames_Housing_Price_Prediction',
-    // TODO: Paste a live notebook viewer or Streamlit prediction demo URL here when ready
-    liveDemoUrl: '',
+    liveDemoUrl: '', // TODO: paste live notebook viewer URL when ready
   },
+
+  // ─── 5 ───────────────────────────────────────────────────────────────────
   {
     id: 'spambase-email-knn',
     title: 'Spambase Email Classification (KNN)',
-    subtitle: 'Distance-Based Spam Filtering with Feature Scaling',
+    subtitle: 'KNN · UCI Spambase · 4,601 Emails · 65% Dimensionality Reduction',
     categories: ['Machine Learning'],
     featured: false,
     supervision: null,
     problemAndScale:
-      'Distinguishing unsolicited spam messages from legitimate email across continuous word-frequency and character-frequency features in the Spambase dataset.',
+      'Evaluated a KNN classifier on the UCI Spambase dataset (4,601 emails, 57 predictors) using StandardScaler normalization and 5-fold cross-validation to mitigate the Curse of Dimensionality.',
     methodology:
-      'Standardized feature distributions to protect Euclidean distance geometry and performed systematic k-neighborhood tuning with Scikit-Learn.',
-    stack: ['Python', 'Scikit-Learn', 'Pandas'],
+      'Applied Random Forest Gini Importance and Mutual Information feature selection to cut dimensionality by 65% (57 → 20 features), lifting accuracy from 91.75% to 92.51% and reducing inference latency by 33.7%.',
+    stack: ['Python', 'Scikit-Learn', 'Pandas', 'Jupyter'],
     metrics: [
-      { label: 'Classifier', value: 'K-Nearest Neighbors' },
-      { label: 'Optimization', value: 'Feature Scaling & k-Tuning' },
+      { label: 'Accuracy', value: '92.51%' },
+      { label: 'Latency Reduction', value: '33.7%' },
+      { label: 'Features', value: '57 → 20' },
     ],
-    // Extracted verbatim from CV PDF hyperlink annotation
     githubUrl: 'https://github.com/mostafabahrawy29-creator/spam-base-KNN-classification',
-    // TODO: Paste interactive demo or evaluation report URL here when available
-    liveDemoUrl: '',
+    liveDemoUrl: '', // TODO: paste interactive demo URL when available
   },
 ];
 
