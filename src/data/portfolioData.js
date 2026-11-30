@@ -1,6 +1,6 @@
 // =============================================================================
 // Portfolio Data Module
-// Source of Truth: Mostafa Tarek CV (public/Mostafa_Tarek_CV.pdf)
+// Source of Truth: Mostafa Tarek CV (public/cv.pdf)
 // Every fact, date, metric, coursework item, and GitHub link below comes
 // strictly from the CV PDF. Edit or add Live Demo URLs at the TODO comments.
 // =============================================================================
@@ -17,7 +17,7 @@ export const PROFILE = {
   emailHref: 'mailto:mostafabahrawy29@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/mostafa-bahrawy-054283288',
   githubUrl: 'https://github.com/mostafabahrawy29-creator',
-  cvPath: '/Mostafa_Tarek_CV.pdf',
+  cvPath: '/cv.pdf',
   cvDownloadName: 'Mostafa_Tarek_CV.pdf',
   heroHeadline: 'Statistical rigor turned into deployed machine learning systems.',
   heroValueProp:
