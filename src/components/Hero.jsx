@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
-  Activity,
   ArrowDown,
   ArrowRight,
-  BrainCircuit,
   Clock,
   Database,
   Download,
   FolderGit2,
   Github,
-  GraduationCap,
   Linkedin,
   Mail,
   MapPin,
@@ -156,31 +153,6 @@ export function Hero() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-              </div>
-
-              {/* Floating chips */}
-              <div className="float float-chip absolute -left-4 top-10 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-left-10">
-                <span className="icon-tile tone-teal !h-9 !w-9 !rounded-xl">
-                  <Activity className="h-4 w-4" />
-                </span>
-                <div className="leading-tight">
-                  <p className="font-mono text-base font-semibold">0.83%</p>
-                  <p className="text-[0.7rem]" style={{ color: 'var(--text-3)' }}>SARIMA MAPE</p>
-                </div>
-              </div>
-
-              <div className="float float-delay float-chip absolute -right-3 bottom-12 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-right-8">
-                <span className="icon-tile tone-rose !h-9 !w-9 !rounded-xl">
-                  <GraduationCap className="h-4 w-4" />
-                </span>
-                <div className="leading-tight">
-                  <p className="text-sm font-bold">Alexandria Univ.</p>
-                  <p className="text-[0.7rem]" style={{ color: 'var(--text-3)' }}>B.Sc. Statistics &amp; CS</p>
-                </div>
-              </div>
-
-              <div className="float float-chip absolute -right-2 top-4 flex h-12 w-12 items-center justify-center rounded-2xl sm:-right-5" style={{ animationDelay: '-1.5s' }}>
-                <BrainCircuit className="h-6 w-6" style={{ color: 'var(--primary)' }} />
               </div>
             </div>
           </div>
