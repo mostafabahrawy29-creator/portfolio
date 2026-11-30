@@ -1,146 +1,58 @@
-import { Award, CheckCircle2, Globe } from 'lucide-react';
-import { CERTIFICATIONS, SPOKEN_LANGUAGES } from '../data/portfolioData';
-import { useReveal } from '../hooks/useReveal';
-import { TiltCard } from './TiltCard';
+import { Award, BadgeCheck, GraduationCap, Trophy } from 'lucide-react';
+import { CERTIFICATIONS } from '../data/portfolioData';
+import { SectionHeading } from './SectionHeading';
 
-/**
- * Certifications & Languages Section — DataCamp, 365 Data Science, and Language proficiencies.
- */
+const STYLES = [
+  { icon: Trophy, tone: 'tone-teal' },
+  { icon: GraduationCap, tone: 'tone-rose' },
+];
+
 export function CertificationsSection() {
-  const sectionRef = useReveal();
-
+  const total = CERTIFICATIONS.reduce((n, c) => n + c.credentials.length, 0);
   return (
-    <section
-      id="certifications"
-      ref={sectionRef}
-      data-reveal="visible"
-      className="border-t pt-16 pb-16 sm:pt-18 sm:pb-20 lg:pt-20 lg:pb-20"
-      style={{ borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div>
-          <h2
-            className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl"
-            style={{ color: 'var(--ink-primary)' }}
-          >
-            Certifications &amp; Languages
-          </h2>
-          <p
-            className="mt-3 max-w-[60ch] text-base leading-relaxed"
-            style={{ color: 'var(--ink-secondary)' }}
-          >
-            Continuous coursework across Python, SQL, time-series analysis, and mathematical foundations alongside bilingual communication.
-          </p>
-        </div>
+    <section id="certifications" className="section section-alt cv-auto">
+      <div className="container-x">
+        <SectionHeading
+          icon={Award}
+          eyebrow="Credentials"
+          title="Certifications &"
+          highlight="continuous learning"
+          description={`${total} verified certificates across programming, time series, mathematics, and AI.`}
+        />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Certification Providers */}
-          {CERTIFICATIONS.map((cert, index) => (
-            <TiltCard
-              key={cert.provider}
-              className="surface-panel reveal-item rounded-2xl p-6 sm:p-7 lg:col-span-4"
-              style={{ '--reveal-i': index }}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border"
-                  style={{
-                    backgroundColor: 'var(--accent-primary-soft)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--accent-primary)',
-                  }}
-                >
-                  <Award className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3
-                    className="font-display text-xl font-bold tracking-tight"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    {cert.provider}
-                  </h3>
-                  <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-                    {cert.scope}
-                  </p>
-                </div>
-              </div>
-
-              <ul className="mt-5 space-y-2.5">
-                {cert.credentials.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 text-sm font-medium"
-                    style={{ color: 'var(--ink-secondary)' }}
-                  >
-                    <CheckCircle2
-                      className="h-4 w-4 shrink-0"
-                      style={{ color: 'var(--accent-verify)' }}
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </TiltCard>
-          ))}
-
-          {/* Languages Card */}
-          <TiltCard
-            className="surface-panel reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-4"
-            style={{ '--reveal-i': CERTIFICATIONS.length }}
-          >
-            <div>
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border"
-                  style={{
-                    backgroundColor: 'var(--accent-verify-soft)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--accent-verify)',
-                  }}
-                >
-                  <Globe className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3
-                    className="font-display text-xl font-bold tracking-tight"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    Languages
-                  </h3>
-                  <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-                    Working communication proficiencies
-                  </p>
-                </div>
-              </div>
-
-              <dl className="mt-6 space-y-3">
-                {SPOKEN_LANGUAGES.map((item) => (
-                  <div
-                    key={item.language}
-                    className="metric-badge flex items-center justify-between rounded-xl px-4 py-3"
-                  >
-                    <dt
-                      className="font-body text-sm font-semibold"
-                      style={{ color: 'var(--ink-primary)' }}
-                    >
-                      {item.language}
-                    </dt>
-                    <dd
-                      className="font-body text-xs font-semibold"
-                      style={{ color: 'var(--accent-primary)' }}
-                    >
-                      {item.proficiency}
-                    </dd>
+        <div className="grid gap-5 md:grid-cols-2">
+          {CERTIFICATIONS.map((c, i) => {
+            const { icon: Icon, tone } = STYLES[i % STYLES.length];
+            return (
+              <article key={c.provider} className="card card-hover reveal p-6 sm:p-7" style={{ '--d': i }}>
+                <div className="flex items-center gap-4">
+                  <span className={`icon-tile ${tone} !h-12 !w-12`}>
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-extrabold">{c.provider}</h3>
+                    <p className="text-sm" style={{ color: 'var(--text-3)' }}>{c.scope}</p>
                   </div>
-                ))}
-              </dl>
-            </div>
+                  <span className="font-mono ml-auto text-3xl font-semibold" style={{ color: 'var(--text-3)' }}>
+                    {String(c.credentials.length).padStart(2, '0')}
+                  </span>
+                </div>
 
-            <p className="mt-5 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-              Technical documentation, statistical reporting, and collaborative data workflows in Arabic and English.
-            </p>
-          </TiltCard>
+                <ul className="mt-6 space-y-2.5">
+                  {c.credentials.map((cred) => (
+                    <li
+                      key={cred}
+                      className="flex items-center gap-3 rounded-xl border px-4 py-3 text-[0.93rem] font-semibold transition-colors duration-200 hover:border-[var(--primary)]"
+                      style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}
+                    >
+                      <BadgeCheck className="h-[18px] w-[18px] shrink-0" style={{ color: 'var(--teal)' }} />
+                      {cred}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

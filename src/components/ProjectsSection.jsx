@@ -1,135 +1,233 @@
 import { useState } from 'react';
-import { PROJECTS, PROJECT_CATEGORIES } from '../data/portfolioData';
-import { useReveal } from '../hooks/useReveal';
-import { ProjectCard } from './ProjectCard';
+import {
+  ArrowUpRight,
+  Atom,
+  BrainCircuit,
+  ChartLine,
+  ChartPie,
+  FolderGit2,
+  Github,
+  House,
+  LayoutGrid,
+  MailWarning,
+  ShoppingCart,
+  Star,
+  UserCheck,
+  Zap,
+} from 'lucide-react';
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolioData';
+import { SectionHeading } from './SectionHeading';
 
-/**
- * Projects Showcase Section — Interactive Bento Grid with Category Filtering.
- * Computes asymmetric 6-column spans per filter count so rows stay proportional
- * with zero cramped columns across tablet and desktop viewports.
- */
-export function ProjectsSection({ onPendingDemo }) {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const sectionRef = useReveal();
+const PROJECT_ICONS = {
+  'energy-demand-forecasting': { icon: Zap, tone: 'tone-amber' },
+  'higgs-boson-classification': { icon: Atom, tone: 'tone-primary' },
+  'ecommerce-rfm-segmentation': { icon: ShoppingCart, tone: 'tone-rose' },
+  'ames-housing-prediction': { icon: House, tone: 'tone-teal' },
+  'spambase-email-knn': { icon: MailWarning, tone: 'tone-primary' },
+};
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.categories.includes(activeCategory));
+const CATEGORY_ICONS = {
+  All: LayoutGrid,
+  'Machine Learning': BrainCircuit,
+  'Time Series & Statistics': ChartLine,
+  'Data Analysis': ChartPie,
+};
 
-  // Compute responsive bento column span based on filtered project count
-  // Ensures zero orphan half-width rows across 1, 2, 3, 4, or 5+ projects
-  const getLayoutProps = (index, total) => {
-    if (total === 1) {
-      return { spanClass: 'lg:col-span-6', isWide: true };
-    }
-    if (total === 2) {
-      return { spanClass: 'lg:col-span-3', isWide: false };
-    }
-    if (total === 3) {
-      return index === 0
-        ? { spanClass: 'lg:col-span-6', isWide: true }
-        : { spanClass: 'lg:col-span-3', isWide: false };
-    }
-    if (total % 2 === 1) {
-      // Odd count (e.g., 5 projects): Full flagship + balanced 50/50 pairs
-      return index === 0
-        ? { spanClass: 'lg:col-span-6', isWide: true }
-        : { spanClass: 'lg:col-span-3', isWide: false };
-    }
-    // Even count >= 4 (e.g., 4 ML projects): Flagship + 50/50 pair + Full final case study
-    if (index === 0 || index === total - 1) {
-      return { spanClass: 'lg:col-span-6', isWide: true };
-    }
-    return { spanClass: 'lg:col-span-3', isWide: false };
-  };
-
+function ProjectLinks({ project }) {
   return (
-    <section
-      id="projects"
-      ref={sectionRef}
-      data-reveal="visible"
-      className="border-t pt-18 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-24"
-      style={{ borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading & Filter Controls */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2
-              className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl"
-              style={{ color: 'var(--ink-primary)' }}
-            >
-              Selected Case Studies
-            </h2>
-            <p
-              className="mt-3 max-w-[60ch] text-base leading-relaxed"
-              style={{ color: 'var(--ink-secondary)' }}
-            >
-              Applied statistical modeling, time-series forecasting, and supervised machine learning pipelines with reproducible repositories.
-            </p>
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-ghost !px-4 !py-2.5 !text-sm"
+      >
+        <Github className="h-4 w-4" />
+        View Code
+        <ArrowUpRight className="nudge-x h-4 w-4" />
+      </a>
+      {project.liveDemoUrl && (
+        <a
+          href={project.liveDemoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary !px-4 !py-2.5 !text-sm"
+        >
+          Live Demo
+          <ArrowUpRight className="nudge-x h-4 w-4" />
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Metrics({ metrics, large = false }) {
+  return (
+    <dl className={`grid gap-2.5 ${large ? 'grid-cols-1 sm:grid-cols-3 lg:grid-cols-1' : 'grid-cols-3'}`}>
+      {metrics.map((m) => (
+        <div
+          key={m.label}
+          className="rounded-xl border px-3 py-2.5"
+          style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}
+        >
+          <dt className="text-[0.68rem] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>
+            {m.label}
+          </dt>
+          <dd className={`font-mono mt-0.5 font-semibold ${large ? 'text-2xl' : 'text-[0.95rem]'}`} style={{ color: large ? 'var(--teal)' : 'var(--text)' }}>
+            {m.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function FeaturedCard({ project }) {
+  const { icon: Icon, tone } = PROJECT_ICONS[project.id] ?? { icon: FolderGit2, tone: 'tone-primary' };
+  return (
+    <article className="card card-hover card-in overflow-hidden p-6 sm:p-8 lg:col-span-2">
+      <div className="relative grid gap-8 lg:grid-cols-[1fr_260px] lg:gap-10">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className={`icon-tile ${tone} !h-12 !w-12`}>
+              <Icon className="h-6 w-6" />
+            </span>
+            <span className="chip !border-transparent" style={{ background: 'var(--amber-soft)', color: 'var(--amber)' }}>
+              <Star className="h-3.5 w-3.5 fill-current" />
+              Featured · Graduation Project
+            </span>
+            {project.supervision && (
+              <span className="chip">
+                <UserCheck className="h-3.5 w-3.5" />
+                {project.supervision}
+              </span>
+            )}
           </div>
 
-          {/* Category Filter Tabs */}
-          <div className="flex flex-col gap-2 lg:items-end">
-            <div
-              role="tablist"
-              aria-label="Filter projects by discipline"
-              className="inline-flex flex-wrap gap-1.5 rounded-xl border p-1.5"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              {PROJECT_CATEGORIES.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(category)}
-                    className="rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer sm:text-sm"
-                    style={{
-                      backgroundColor: isActive ? 'var(--accent-primary)' : 'transparent',
-                      color: isActive ? 'var(--accent-primary-ink)' : 'var(--ink-secondary)',
-                    }}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
+          <h3 className="mt-5 text-2xl font-extrabold sm:text-[1.75rem]">{project.title}</h3>
+          <p className="font-mono mt-2 text-xs sm:text-[0.8rem]" style={{ color: 'var(--primary)' }}>
+            {project.subtitle}
+          </p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Problem &amp; Scale</p>
+              <p className="mt-1.5 text-[0.93rem] leading-relaxed" style={{ color: 'var(--text-2)' }}>{project.problemAndScale}</p>
             </div>
-            <p
-              aria-live="polite"
-              className="font-mono-metric text-xs"
-              style={{ color: 'var(--ink-muted)' }}
-            >
-              Showing {filteredProjects.length} of {PROJECTS.length} projects
-            </p>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Approach</p>
+              <p className="mt-1.5 text-[0.93rem] leading-relaxed" style={{ color: 'var(--text-2)' }}>{project.methodology}</p>
+            </div>
           </div>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {project.stack.map((s) => (
+              <li key={s} className="chip">{s}</li>
+            ))}
+          </ul>
+          <ProjectLinks project={project} />
         </div>
 
-        {/* Asymmetric Case-Study Bento Grid */}
-        <div key={activeCategory} className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-6">
-          {filteredProjects.map((project, index) => {
-            const { spanClass, isWide } = getLayoutProps(index, filteredProjects.length);
+        <Metrics metrics={project.metrics} large />
+      </div>
+    </article>
+  );
+}
+
+function ProjectCard({ project, index }) {
+  const { icon: Icon, tone } = PROJECT_ICONS[project.id] ?? { icon: FolderGit2, tone: 'tone-primary' };
+  return (
+    <article className="card card-hover card-in flex flex-col p-6 sm:p-7" style={{ '--d': index }}>
+      <div className="flex items-start justify-between gap-3">
+        <span className={`icon-tile ${tone}`}>
+          <Icon className="h-5 w-5" />
+        </span>
+        <div className="flex flex-wrap justify-end gap-1.5">
+          {project.categories.map((c) => (
+            <span key={c} className="chip !py-1 !text-[0.7rem]">{c}</span>
+          ))}
+        </div>
+      </div>
+
+      <h3 className="mt-5 text-xl font-extrabold leading-snug">{project.title}</h3>
+      <p className="font-mono mt-2 text-[0.72rem] leading-relaxed" style={{ color: 'var(--primary)' }}>
+        {project.subtitle}
+      </p>
+      <p className="mt-4 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-2)' }}>
+        {project.problemAndScale}
+      </p>
+      <p className="mt-3 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-3)' }}>
+        {project.methodology}
+      </p>
+
+      <div className="mt-auto pt-6">
+        <Metrics metrics={project.metrics} />
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {project.stack.map((s) => (
+            <li key={s} className="chip !py-1 !text-[0.72rem]">{s}</li>
+          ))}
+        </ul>
+        <ProjectLinks project={project} />
+      </div>
+    </article>
+  );
+}
+
+export function ProjectsSection() {
+  const [filter, setFilter] = useState('All');
+
+  const visible = PROJECTS.filter((p) => filter === 'All' || p.categories.includes(filter));
+  const featured = visible.find((p) => p.featured);
+  const rest = visible.filter((p) => !p.featured);
+
+  return (
+    <section id="projects" className="section">
+      <div className="container-x">
+        <SectionHeading
+          icon={FolderGit2}
+          eyebrow="Selected Work"
+          title="Projects backed by"
+          highlight="real metrics"
+          description="End-to-end analytical and machine learning work, from data wrangling and feature engineering to tuned models and deployed dashboards."
+        />
+
+        <div className="reveal mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects" style={{ '--d': 2 }}>
+          {PROJECT_CATEGORIES.map((c) => {
+            const Icon = CATEGORY_ICONS[c] ?? LayoutGrid;
+            const count = c === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(c)).length;
+            const active = filter === c;
             return (
-              <div
-                key={project.id}
-                className={`filter-card-enter ${spanClass}`}
-                style={{ animationDelay: `${Math.min(index * 55, 165)}ms` }}
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(c)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all duration-300"
+                style={{
+                  background: active ? 'var(--primary)' : 'var(--surface)',
+                  borderColor: active ? 'var(--primary)' : 'var(--border-strong)',
+                  color: active ? 'var(--primary-ink)' : 'var(--text-2)',
+                }}
               >
-                <ProjectCard
-                  project={project}
-                  spanClass="h-full"
-                  isWide={isWide}
-                  onPendingDemo={onPendingDemo}
-                />
-              </div>
+                <Icon className="h-4 w-4" />
+                {c}
+                <span
+                  className="font-mono rounded-md px-1.5 text-xs"
+                  style={{ background: active ? 'rgb(255 255 255 / 0.2)' : 'var(--surface-2)' }}
+                >
+                  {count}
+                </span>
+              </button>
             );
           })}
+        </div>
+
+        <div key={filter} className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+          {featured && <FeaturedCard project={featured} />}
+          {rest.map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i + 1} />
+          ))}
         </div>
       </div>
     </section>

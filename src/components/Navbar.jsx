@@ -1,234 +1,160 @@
-import { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Award,
+  Briefcase,
+  Download,
+  FolderGit2,
+  Layers,
+  Mail,
+  Menu,
+  X,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience & Education' },
-  { href: '#certifications', label: 'Certifications' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#projects', label: 'Projects', icon: FolderGit2 },
+  { href: '#skills', label: 'Skills', icon: Layers },
+  { href: '#experience', label: 'Journey', icon: Briefcase },
+  { href: '#certifications', label: 'Certifications', icon: Award },
+  { href: '#contact', label: 'Contact', icon: Mail },
 ];
 
-/**
- * Sticky top navigation rail with monogram mark, scroll-spy section links,
- * GPU-composited reading progress hairline, Dark/Light theme switcher, and Download CV CTA.
- */
-export function Navbar({ theme, onToggleTheme }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function Navbar() {
+  const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef(null);
 
+  // Scroll-spy
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((link) => link.href.slice(1));
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (!elements.length || typeof IntersectionObserver === 'undefined') return undefined;
-
-    const observer = new IntersectionObserver(
+    const ids = ['top', ...NAV_LINKS.map((l) => l.href.slice(1))];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActiveId(visible[0].target.id);
-        }
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveId(e.target.id);
+        });
       },
-      {
-        rootMargin: '-22% 0px -58% 0px',
-        threshold: [0.1, 0.35],
-      }
+      { rootMargin: '-45% 0px -50% 0px' }
     );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
+  // Progress bar is written straight to the DOM — no React re-render per frame
   useEffect(() => {
-    let frameId = null;
-    const updateProgress = () => {
-      frameId = null;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) {
-        setScrollProgress(0);
-        return;
-      }
-      const next = Math.min(1, Math.max(0, window.scrollY / scrollable));
-      setScrollProgress(next);
+      const max = doc.scrollHeight - window.innerHeight;
+      const p = max > 0 ? window.scrollY / max : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+      const isScrolled = window.scrollY > 12;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
     };
-
     const onScroll = () => {
-      if (frameId === null) {
-        frameId = window.requestAnimationFrame(updateProgress);
-      }
+      if (!raf) raf = requestAnimationFrame(update);
     };
-
-    updateProgress();
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
-      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: 'var(--bg-nav)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand Monogram & Name */}
-        <a
-          href="#top"
-          className="group flex items-center gap-3 text-left no-underline"
-          aria-label="Mostafa Tarek — Back to top"
+    <>
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className="nav-shell mx-auto flex max-w-[1180px] items-center justify-between gap-3 rounded-2xl px-3 py-2.5 sm:px-4"
+          data-scrolled={scrolled}
         >
-          <span
-            className="font-display flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-bold tracking-tight transition-transform duration-200 group-hover:scale-105"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-strong)',
-              color: 'var(--accent-primary)',
-            }}
-          >
-            {PROFILE.monogram}
-          </span>
-          <span className="flex flex-col leading-tight">
+          <a href="#top" className="group flex items-center gap-3" aria-label="Back to top">
             <span
-              className="font-display text-base font-bold tracking-tight"
-              style={{ color: 'var(--ink-primary)' }}
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-extrabold transition-transform duration-500 group-hover:scale-105"
+              style={{ background: 'var(--primary)', color: 'var(--primary-ink)' }}
             >
-              {PROFILE.name}
+              {PROFILE.monogram}
             </span>
-            <span
-              className="font-body hidden text-[11px] font-medium sm:block"
-              style={{ color: 'var(--ink-muted)' }}
-            >
-              Data Analyst · Machine Learning
+            <span className="hidden leading-tight sm:block">
+              <span className="block text-sm font-bold">{PROFILE.name}</span>
+              <span className="block text-xs" style={{ color: 'var(--text-3)' }}>
+                Data Analyst · ML
+              </span>
             </span>
-          </span>
-        </a>
-
-        {/* Desktop Smooth-Scroll Links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeId === item.href.slice(1);
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? 'location' : undefined}
-                className="rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors"
-                style={{
-                  color: isActive ? 'var(--accent-primary)' : 'var(--ink-secondary)',
-                  backgroundColor: isActive ? 'var(--accent-primary-soft)' : 'transparent',
-                }}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Actions: Theme Toggle + Download CV + Mobile Trigger */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            aria-pressed={theme === 'dark'}
-            className="btn-secondary flex h-10 w-10 items-center justify-center rounded-lg cursor-pointer"
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
-          </button>
-
-          <a
-            href={PROFILE.cvPath}
-            download={PROFILE.cvDownloadName}
-            className="btn-primary hidden items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap sm:inline-flex"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download CV</span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="btn-secondary flex h-10 w-10 items-center justify-center rounded-lg lg:hidden cursor-pointer"
-          >
-            {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
-          </button>
-        </div>
-      </div>
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="nav-link"
+                aria-current={activeId === l.href.slice(1) ? 'location' : undefined}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-      {/* GPU-composited Reading Progress Hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] overflow-hidden"
-      >
-        <div
-          className="h-full w-full origin-left transition-transform duration-100 ease-out"
-          style={{
-            backgroundColor: 'var(--accent-primary)',
-            transform: `scaleX(${scrollProgress})`,
-          }}
-        />
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="border-t px-4 py-4 lg:hidden"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--border-subtle)',
-          }}
-        >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => {
-              const isActive = activeId === item.href.slice(1);
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
-                  style={{
-                    color: isActive ? 'var(--accent-primary)' : 'var(--ink-primary)',
-                    backgroundColor: isActive ? 'var(--accent-primary-soft)' : 'transparent',
-                  }}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+          <div className="flex items-center gap-2">
             <a
               href={PROFILE.cvPath}
               download={PROFILE.cvDownloadName}
-              onClick={handleNavClick}
-              className="btn-primary mt-2 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
+              className="btn btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download CV</span>
+              <Download className="nudge-y h-4 w-4" />
+              Resume
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="icon-btn !h-10 !w-10 lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            className="nav-shell toast-in mx-auto mt-2 flex max-w-[1180px] flex-col gap-1 rounded-2xl p-2 lg:hidden"
+          >
+            {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="nav-link flex items-center gap-3 !py-3"
+                aria-current={activeId === href.slice(1) ? 'location' : undefined}
+              >
+                <Icon className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+                {label}
+              </a>
+            ))}
+            <a
+              href={PROFILE.cvPath}
+              download={PROFILE.cvDownloadName}
+              className="btn btn-primary mt-1 sm:hidden"
+            >
+              <Download className="h-4 w-4" />
+              Download Resume
             </a>
           </nav>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }

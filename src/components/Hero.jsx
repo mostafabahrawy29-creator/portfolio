@@ -1,498 +1,207 @@
-import { useState } from 'react';
-import { ArrowDownRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { useEffect, useState } from 'react';
+import {
+  Activity,
+  ArrowDown,
+  ArrowRight,
+  BrainCircuit,
+  Clock,
+  Database,
+  Download,
+  FolderGit2,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+  Target,
+} from 'lucide-react';
+import { PROFILE, PROJECTS } from '../data/portfolioData';
+import { useCounter } from '../hooks/useCounter';
 
-const SPECIMEN_POINTS = [
-  { id: 't6', horizon: 't+6h', x: 94, y: 56, label: 'Diurnal Morning Ramp', metric: 'SARIMA Seasonal AR(1)' },
-  { id: 't12', horizon: 't+12h', x: 186, y: 74, label: 'Midday Load Inflection', metric: 'Holt-Winters Baseline' },
-  { id: 't24', horizon: 't+24h', x: 282, y: 38, label: 'Evening Peak Calibration', metric: '0.83% MAPE · 178.38 MW RMSE' },
-  { id: 't36', horizon: 't+36h', x: 344, y: 46, label: 'Short-Term Horizon', metric: '121,296 PJM Hourly Obs.' },
+const ROLES = ['Junior Data Analyst', 'Machine Learning', 'Time-Series Forecasting', 'Statistical Modeling'];
+
+const STATS = [
+  { icon: Target, tone: 'tone-teal', value: 0.83, decimals: 2, suffix: '%', label: 'MAPE on graduation forecast' },
+  { icon: Database, tone: 'tone-primary', value: 121296, label: 'Hourly grid observations modeled' },
+  { icon: FolderGit2, tone: 'tone-rose', value: PROJECTS.length, label: 'End-to-end ML & data projects' },
+  { icon: Clock, tone: 'tone-amber', value: 120, suffix: 'h', label: 'NTI i-Lance ML training' },
 ];
 
-/**
- * Hero Section — Asymmetric 12-column Quantitative Research Opening.
- * Left 7 columns lead with Mostafa Tarek's identity, commanding display thesis,
- * concise value proposition, CTAs, and direct recruiter links.
- * Right 5 columns anchor a high-contrast Research Specimen Plate with interactive
- * forecast crosshair inspection and factual CV milestones.
- */
-export function Hero() {
-  const [specimenMode, setSpecimenMode] = useState('forecast');
-  const [activePointId, setActivePointId] = useState('t24');
-
-  const activePoint =
-    SPECIMEN_POINTS.find((point) => point.id === activePointId) ?? SPECIMEN_POINTS[2];
-
+function RotatingRole() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setI((v) => (v + 1) % ROLES.length), 2600);
+    return () => clearInterval(id);
+  }, []);
   return (
-    <section id="top" className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Core Narrative & Primary Actions */}
+    <span className="relative inline-flex overflow-hidden align-bottom">
+      <span key={i} className="word-in text-grad">
+        {ROLES[i]}
+      </span>
+    </span>
+  );
+}
+
+function Stat({ icon: Icon, tone, value, decimals = 0, suffix = '', label, d }) {
+  const { ref, display } = useCounter(value, { decimals });
+  return (
+    <div className="card card-hover reveal flex items-center gap-4 p-5" style={{ '--d': d }}>
+      <span className={`icon-tile ${tone}`}>
+        <Icon className="h-5 w-5" />
+      </span>
+      <div className="min-w-0">
+        <p ref={ref} className="font-mono text-2xl font-semibold tracking-tight sm:text-[1.7rem]">
+          {display}
+          <span style={{ color: 'var(--text-3)' }}>{suffix}</span>
+        </p>
+        <p className="text-xs leading-snug sm:text-[0.8rem]" style={{ color: 'var(--text-2)' }}>
+          {label}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function Hero() {
+  return (
+    <section id="top" className="relative pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-24">
+      <div className="container-x">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          {/* Copy */}
           <div className="lg:col-span-7">
-            {/* Availability Status Badge */}
-            <div className="hero-enter flex flex-wrap items-center gap-3" style={{ animationDelay: '0ms' }}>
-              <div
-                className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-md"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
-              >
-                <span className="relative flex h-2.5 w-2.5 items-center justify-center" aria-hidden="true">
-                  <span
-                    className="availability-pulse absolute inline-flex h-full w-full rounded-full"
-                    style={{ backgroundColor: 'var(--accent-verify)' }}
-                  />
-                  <span
-                    className="relative inline-flex h-2 w-2 rounded-full"
-                    style={{ backgroundColor: 'var(--accent-verify)' }}
-                  />
-                </span>
-                <span>{PROFILE.availability}</span>
-              </div>
-            </div>
-
-            {/* Portrait & Identity Lockup */}
-            <div
-              className="hero-enter mt-6 flex items-center gap-4 sm:gap-5"
-              style={{ animationDelay: '70ms' }}
+            <div className="rise inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold sm:text-[0.8rem]"
+              style={{ '--d': 0, background: 'var(--surface)', borderColor: 'var(--border-strong)', color: 'var(--text-2)' }}
             >
-              <div className="relative h-[72px] w-[72px] shrink-0 sm:h-[84px] sm:w-[84px]">
-                <div
-                  className="avatar-ring relative h-full w-full overflow-hidden rounded-full p-[2.5px]"
-                  style={{
-                    backgroundColor: 'var(--bg-surface-solid)',
-                    border: '2px solid var(--accent-primary)',
-                  }}
-                >
-                  <img
-                    src="/avatar.jpg"
-                    alt={`${PROFILE.name} — ${PROFILE.role}`}
-                    className="h-full w-full rounded-full object-cover object-[50%_14%]"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-[2.5px] rounded-full"
-                    style={{ boxShadow: 'var(--avatar-vignette)' }}
-                  />
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="absolute right-0.5 bottom-0.5 h-3.5 w-3.5 rounded-full"
-                  style={{
-                    backgroundColor: 'var(--accent-verify)',
-                    border: '2.5px solid var(--bg-canvas)',
-                  }}
-                />
-              </div>
-
-              <div>
-                <p
-                  className="font-display text-lg font-bold tracking-tight sm:text-xl"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  {PROFILE.name}
-                </p>
-                <p
-                  className="font-display text-sm font-semibold tracking-tight sm:text-base"
-                  style={{ color: 'var(--accent-primary)' }}
-                >
-                  {PROFILE.role}
-                </p>
-              </div>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="ping absolute inset-0 rounded-full" style={{ background: 'var(--teal)' }} />
+                <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: 'var(--teal)' }} />
+              </span>
+              Available for Junior Data Analyst &amp; ML roles
             </div>
 
-            {/* Commanding Display Headline */}
+            <p className="rise mt-7 flex items-center gap-2 text-lg font-semibold sm:text-xl" style={{ '--d': 1, color: 'var(--text-2)' }}>
+              <span className="h-px w-8" style={{ background: 'var(--rose)' }} />
+              Hi, I&apos;m <span style={{ color: 'var(--text)' }}>{PROFILE.name}</span>
+            </p>
+
             <h1
-              className="hero-enter font-display mt-5 font-bold tracking-[-0.032em]"
-              style={{
-                fontSize: 'clamp(2.5rem, 5vw, 4.35rem)',
-                lineHeight: 1.04,
-                color: 'var(--ink-primary)',
-                animationDelay: '130ms',
-              }}
+              className="rise mt-4 font-extrabold"
+              style={{ '--d': 2, fontSize: 'clamp(2.4rem, 5.4vw, 4.4rem)', lineHeight: 1.04, letterSpacing: '-0.035em' }}
             >
-              {PROFILE.heroHeadline}
+              Statistical rigor turned into{' '}
+              <span className="text-grad">deployed machine learning</span> systems.
             </h1>
 
-            {/* Two-Sentence Quantitative Value Proposition */}
-            <p
-              className="hero-enter mt-5 max-w-[63ch] text-base leading-[1.65] sm:text-lg"
-              style={{
-                color: 'var(--ink-secondary)',
-                animationDelay: '190ms',
-              }}
-            >
+            <p className="rise mt-5 text-lg font-semibold sm:text-xl" style={{ '--d': 3, color: 'var(--text-2)' }}>
+              Focused on <RotatingRole />
+            </p>
+
+            <p className="rise mt-5 max-w-[60ch] text-base leading-relaxed sm:text-[1.05rem]" style={{ '--d': 4, color: 'var(--text-2)' }}>
               {PROFILE.heroValueProp}
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div
-              className="hero-enter mt-8 flex flex-wrap items-center gap-3.5"
-              style={{ animationDelay: '240ms' }}
-            >
-              <a
-                href="#projects"
-                className="btn-primary inline-flex items-center gap-2 rounded-xl px-5.5 py-3 text-sm font-semibold sm:text-base"
-              >
-                <span>Explore Projects</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+            <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ '--d': 5 }}>
+              <a href="#projects" className="btn btn-primary">
+                Explore Projects
+                <ArrowRight className="nudge-x h-4 w-4" />
               </a>
-
-              <a
-                href={PROFILE.cvPath}
-                download={PROFILE.cvDownloadName}
-                className="btn-secondary inline-flex items-center gap-2 rounded-xl px-5.5 py-3 text-sm font-semibold sm:text-base"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download CV</span>
+              <a href={PROFILE.cvPath} download={PROFILE.cvDownloadName} className="btn btn-ghost">
+                <Download className="nudge-y h-4 w-4" />
+                Download CV
               </a>
             </div>
 
-            {/* Direct Recruiter Links */}
-            <div
-              className="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-sm"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                animationDelay: '280ms',
-              }}
-            >
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold transition-colors hover:underline"
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                <Github className="h-4 w-4" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                <span>GitHub</span>
+            <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ '--d': 6 }}>
+              <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="GitHub">
+                <Github className="h-5 w-5" />
               </a>
-
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold transition-colors hover:underline"
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                <Linkedin className="h-4 w-4" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                <span>LinkedIn</span>
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="LinkedIn">
+                <Linkedin className="h-5 w-5" />
               </a>
-
-              <a
-                href={PROFILE.emailHref}
-                className="inline-flex items-center gap-2 font-semibold transition-colors hover:underline"
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                <Mail className="h-4 w-4" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                <span>{PROFILE.email}</span>
+              <a href={PROFILE.emailHref} className="icon-btn" aria-label="Email">
+                <Mail className="h-5 w-5" />
               </a>
-
-              <span
-                className="inline-flex items-center gap-1.5"
-                style={{ color: 'var(--ink-muted)' }}
-              >
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>{PROFILE.location}</span>
+              <span className="ml-2 inline-flex items-center gap-1.5 text-sm" style={{ color: 'var(--text-3)' }}>
+                <MapPin className="h-4 w-4" />
+                {PROFILE.location}
               </span>
             </div>
           </div>
 
-          {/* Right Column: High-Contrast Quantitative Specimen Plate */}
-          <aside
-            aria-label="Verified quantitative portfolio highlights"
-            className="hero-enter rounded-2xl border p-5 backdrop-blur-md sm:p-6 lg:col-span-5"
-            style={{
-              backgroundColor: 'var(--specimen-bg)',
-              borderColor: 'var(--specimen-border)',
-              color: 'var(--specimen-ink)',
-              boxShadow: 'var(--shadow-specimen)',
-              animationDelay: '160ms',
-            }}
-          >
-            {/* Specimen Header & Interactive View Toggle */}
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"
-              style={{ borderColor: 'var(--specimen-border)' }}
-            >
-              <div>
-                <h2
-                  className="font-display text-base font-bold tracking-tight"
-                  style={{ color: 'var(--specimen-ink)' }}
-                >
-                  Quantitative Specimen
-                </h2>
-                <p className="text-xs" style={{ color: 'var(--specimen-muted)' }}>
-                  Alexandria Univ. · NTI i-Lance Track
-                </p>
+          {/* Portrait */}
+          <div className="relative mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-[430px]">
+            <div className="pop-in relative">
+              {/* offset backing block */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-4 translate-y-4 rounded-[1.5rem]"
+                style={{ background: 'var(--rose)', opacity: 0.9 }}
+              />
+
+              <div className="relative aspect-square rounded-[1.5rem]">
+                <div className="portrait-ring" aria-hidden="true" />
+                <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]" style={{ background: 'var(--portrait-bg)' }}>
+                  <img
+                    src="/portrait-560.webp"
+                    srcSet="/portrait-560.webp 560w, /portrait-960.webp 960w"
+                    sizes="(min-width: 1024px) 420px, 80vw"
+                    width="560"
+                    height="560"
+                    alt={`${PROFILE.name} — ${PROFILE.role}`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
 
-              <div
-                className="inline-flex rounded-lg border p-0.5 text-xs"
-                style={{
-                  backgroundColor: 'var(--specimen-surface)',
-                  borderColor: 'var(--specimen-border)',
-                }}
-                role="group"
-                aria-label="Specimen view selector"
-              >
-                <button
-                  type="button"
-                  onClick={() => setSpecimenMode('forecast')}
-                  aria-pressed={specimenMode === 'forecast'}
-                  className="rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer"
-                  style={{
-                    backgroundColor:
-                      specimenMode === 'forecast' ? 'var(--specimen-accent)' : 'transparent',
-                    color:
-                      specimenMode === 'forecast'
-                        ? 'oklch(16% 0.016 252)'
-                        : 'var(--specimen-secondary)',
-                  }}
-                >
-                  Forecast
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSpecimenMode('record')}
-                  aria-pressed={specimenMode === 'record'}
-                  className="rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer"
-                  style={{
-                    backgroundColor:
-                      specimenMode === 'record' ? 'var(--specimen-accent)' : 'transparent',
-                    color:
-                      specimenMode === 'record'
-                        ? 'oklch(16% 0.016 252)'
-                        : 'var(--specimen-secondary)',
-                  }}
-                >
-                  Record
-                </button>
+              {/* Floating chips */}
+              <div className="float float-chip absolute -left-4 top-10 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-left-10">
+                <span className="icon-tile tone-teal !h-9 !w-9 !rounded-xl">
+                  <Activity className="h-4 w-4" />
+                </span>
+                <div className="leading-tight">
+                  <p className="font-mono text-base font-semibold">0.83%</p>
+                  <p className="text-[0.7rem]" style={{ color: 'var(--text-3)' }}>SARIMA MAPE</p>
+                </div>
+              </div>
+
+              <div className="float float-delay float-chip absolute -right-3 bottom-12 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-right-8">
+                <span className="icon-tile tone-rose !h-9 !w-9 !rounded-xl">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-sm font-bold">Alexandria Univ.</p>
+                  <p className="text-[0.7rem]" style={{ color: 'var(--text-3)' }}>B.Sc. Statistics &amp; CS</p>
+                </div>
+              </div>
+
+              <div className="float float-chip absolute -right-2 top-4 flex h-12 w-12 items-center justify-center rounded-2xl sm:-right-5" style={{ animationDelay: '-1.5s' }}>
+                <BrainCircuit className="h-6 w-6" style={{ color: 'var(--primary)' }} />
               </div>
             </div>
-
-            {specimenMode === 'forecast' ? (
-              <div className="mt-4">
-                {/* Flagship Benchmark Readout Strip */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div
-                    className="rounded-xl border px-3.5 py-3"
-                    style={{
-                      backgroundColor: 'var(--specimen-surface)',
-                      borderColor: 'var(--specimen-border)',
-                    }}
-                  >
-                    <p className="text-[11px] font-medium" style={{ color: 'var(--specimen-muted)' }}>
-                      SARIMA Test MAPE
-                    </p>
-                    <p
-                      className="font-mono-metric mt-1 text-2xl font-semibold tracking-tight"
-                      style={{ color: 'var(--specimen-verify)' }}
-                    >
-                      0.83%
-                    </p>
-                  </div>
-                  <div
-                    className="rounded-xl border px-3.5 py-3"
-                    style={{
-                      backgroundColor: 'var(--specimen-surface)',
-                      borderColor: 'var(--specimen-border)',
-                    }}
-                  >
-                    <p className="text-[11px] font-medium" style={{ color: 'var(--specimen-muted)' }}>
-                      Horizon RMSE
-                    </p>
-                    <p
-                      className="font-mono-metric mt-1 text-2xl font-semibold tracking-tight"
-                      style={{ color: 'var(--specimen-ink)' }}
-                    >
-                      178.38 MW
-                    </p>
-                  </div>
-                </div>
-
-                {/* Interactive Geometric Horizon Calibration Diagram */}
-                <div
-                  className="mt-3.5 rounded-xl border p-3.5"
-                  style={{
-                    backgroundColor: 'var(--specimen-surface)',
-                    borderColor: 'var(--specimen-border)',
-                  }}
-                >
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span
-                      className="font-body text-xs font-medium"
-                      style={{ color: 'var(--specimen-secondary)' }}
-                    >
-                      PJM Schematic ·{' '}
-                      <span className="font-mono-metric">{activePoint.horizon}</span>
-                    </span>
-                    <span
-                      className="font-body text-xs font-semibold"
-                      style={{ color: 'var(--specimen-accent)' }}
-                    >
-                      {activePoint.label}
-                    </span>
-                  </div>
-
-                  <svg
-                    viewBox="0 0 360 120"
-                    className="h-28 w-full"
-                    role="img"
-                    aria-label="Schematic representation of PJM electricity demand forecast calibration achieving 0.83 percent MAPE and 178.38 MW RMSE across 121,296 hourly observations"
-                  >
-                    {/* Coordinate Grid Rules */}
-                    <line x1="12" y1="24" x2="348" y2="24" stroke="var(--specimen-border)" strokeWidth="1" strokeDasharray="3 4" />
-                    <line x1="12" y1="56" x2="348" y2="56" stroke="var(--specimen-border)" strokeWidth="1" strokeDasharray="3 4" />
-                    <line x1="12" y1="88" x2="348" y2="88" stroke="var(--specimen-border)" strokeWidth="1" />
-
-                    {/* Active Vertical Calibration Crosshair */}
-                    <line
-                      x1={activePoint.x}
-                      y1="14"
-                      x2={activePoint.x}
-                      y2="104"
-                      stroke="var(--specimen-verify)"
-                      strokeWidth="1"
-                      strokeDasharray="2 3"
-                      style={{ transition: 'all 220ms cubic-bezier(0.16, 1, 0.3, 1)' }}
-                    />
-
-                    {/* Confidence Envelope */}
-                    <path
-                      d="M 16 74 C 52 68, 72 48, 94 48 C 132 48, 152 66, 186 66 C 224 66, 250 30, 282 30 C 308 30, 326 38, 344 38 L 344 58 C 326 58, 308 50, 282 50 C 250 50, 224 84, 186 84 C 152 84, 132 66, 94 66 C 72 66, 52 84, 16 90 Z"
-                      fill="var(--specimen-accent-soft)"
-                    />
-
-                    {/* Baseline Observed Path */}
-                    <path
-                      d="M 16 83 C 52 77, 72 58, 94 58 C 132 58, 152 76, 186 76 C 224 76, 250 41, 282 41 C 308 41, 326 48, 344 48"
-                      fill="none"
-                      stroke="var(--specimen-muted)"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 3"
-                    />
-
-                    {/* Calibrated SARIMA Trajectory with Draw Entrance */}
-                    <path
-                      d="M 16 82 C 52 76, 72 56, 94 56 C 132 56, 152 74, 186 74 C 224 74, 250 38, 282 38 C 308 38, 326 46, 344 46"
-                      fill="none"
-                      stroke="var(--specimen-accent)"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      className="specimen-curve-draw"
-                    />
-
-                    {/* Interactive Checkpoint Nodes */}
-                    {SPECIMEN_POINTS.map((point) => {
-                      const isSelected = point.id === activePoint.id;
-                      return (
-                        <g
-                          key={point.id}
-                          tabIndex={0}
-                          role="button"
-                          aria-label={`Inspect ${point.label}: ${point.metric}`}
-                          onClick={() => setActivePointId(point.id)}
-                          onMouseEnter={() => setActivePointId(point.id)}
-                          onFocus={() => setActivePointId(point.id)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setActivePointId(point.id);
-                            }
-                          }}
-                          className="cursor-pointer focus:outline-none"
-                        >
-                          <circle cx={point.x} cy={point.y} r="13" fill="transparent" />
-                          {isSelected && (
-                            <circle
-                              cx={point.x}
-                              cy={point.y}
-                              r="7.5"
-                              fill="var(--specimen-verify-soft)"
-                              stroke="var(--specimen-verify)"
-                              strokeWidth="1"
-                            />
-                          )}
-                          <circle
-                            cx={point.x}
-                            cy={point.y}
-                            r={isSelected ? 4.2 : 3.2}
-                            fill={isSelected ? 'var(--specimen-verify)' : 'var(--specimen-bg)'}
-                            stroke={isSelected ? 'var(--specimen-verify)' : 'var(--specimen-accent)'}
-                            strokeWidth="2"
-                          />
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  {/* Interactive Horizon Selector Pills */}
-                  <div className="mt-2 flex items-center justify-between gap-2 border-t pt-2.5 text-[11px]" style={{ borderColor: 'var(--specimen-border)' }}>
-                    <span className="font-mono-metric" style={{ color: 'var(--specimen-verify)' }}>
-                      {activePoint.metric}
-                    </span>
-                    <div className="flex items-center gap-1" role="group" aria-label="Forecast horizon checkpoints">
-                      {SPECIMEN_POINTS.map((point) => {
-                        const isSelected = point.id === activePoint.id;
-                        return (
-                          <button
-                            key={point.id}
-                            type="button"
-                            onClick={() => setActivePointId(point.id)}
-                            className="font-mono-metric rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer"
-                            style={{
-                              backgroundColor: isSelected ? 'var(--specimen-verify-soft)' : 'transparent',
-                              color: isSelected ? 'var(--specimen-verify)' : 'var(--specimen-muted)',
-                            }}
-                          >
-                            {point.horizon}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-4">
-                <p className="text-xs" style={{ color: 'var(--specimen-muted)' }}>
-                  Academic &amp; Applied Training Pillars (verified from CV)
-                </p>
-              </div>
-            )}
-
-            {/* Factual Benchmark Summary Rows */}
-            <dl
-              className="mt-4 divide-y"
-              style={{ borderColor: 'var(--specimen-border)' }}
-            >
-              {PROFILE.summaryFacts.map((item) => (
-                <div
-                  key={item.label}
-                  className="py-3 first:pt-1 last:pb-0"
-                  style={{ borderColor: 'var(--specimen-border)' }}
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-xs font-medium" style={{ color: 'var(--specimen-secondary)' }}>
-                      {item.label}
-                    </dt>
-                    <dd
-                      className="font-mono-metric text-sm font-semibold"
-                      style={{ color: 'var(--specimen-ink)' }}
-                    >
-                      {item.value}
-                    </dd>
-                  </div>
-                  <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--specimen-muted)' }}>
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </dl>
-          </aside>
+          </div>
         </div>
+
+        {/* Stats */}
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+          {STATS.map((s, i) => (
+            <Stat key={s.label} {...s} d={i} />
+          ))}
+        </div>
+
+        <a
+          href="#projects"
+          className="mx-auto mt-14 hidden w-fit flex-col items-center gap-2 text-xs font-semibold lg:flex"
+          style={{ color: 'var(--text-3)' }}
+          aria-label="Scroll to projects"
+        >
+          <span className="flex h-10 w-6 justify-center rounded-full border-2 pt-2" style={{ borderColor: 'var(--border-strong)' }}>
+            <ArrowDown className="scroll-cue h-3 w-3" />
+          </span>
+          Scroll
+        </a>
       </div>
     </section>
   );

@@ -1,57 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * useCounter — counts from 0 to `target` over `duration` ms
- * when the element enters the viewport. Respects reduced-motion.
- *
- * Usage:
- *   const { ref, display } = useCounter(541909, { duration: 1600 });
- *   <dd ref={ref}>{display}</dd>
+ * Counts from 0 to `target` once the element enters the viewport.
+ * Respects prefers-reduced-motion.
  */
-export function useCounter(target, { duration = 1400, decimals = 0 } = {}) {
+export function useCounter(target, { duration = 1600, decimals = 0 } = {}) {
   const ref = useRef(null);
-  const [display, setDisplay] = useState(formatValue(0, decimals));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (reduced) {
-      setDisplay(formatValue(target, decimals));
-      return;
+    const el = ref.current;
+    if (!el) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target);
+      return undefined;
     }
 
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
+    let raf = 0;
+    const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        observer.disconnect();
-
+        io.disconnect();
         const start = performance.now();
-        function tick(now) {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / duration, 1);
-          // ease-out cubic
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(formatValue(target * eased, decimals));
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          setValue(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
       },
-      { threshold: 0.4 }
+      { threshold: 0.5 }
     );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [target, duration]);
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target, duration, decimals, reduced]);
+  const display =
+    decimals > 0
+      ? value.toFixed(decimals)
+      : Math.round(value).toLocaleString('en-US');
 
   return { ref, display };
-}
-
-function formatValue(val, decimals) {
-  if (decimals > 0) return val.toFixed(decimals);
-  // integers: format with commas if large
-  const rounded = Math.round(val);
-  if (rounded >= 1000) return rounded.toLocaleString('en-US');
-  return String(rounded);
 }

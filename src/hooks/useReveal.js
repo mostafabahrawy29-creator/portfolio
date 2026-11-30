@@ -1,53 +1,49 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 /**
- * Progressive scroll-reveal hook.
- * Elements stay visible by default in static HTML/JS failure cases, and transition
- * cleanly from pending -> visible when intersecting the viewport.
+ * One IntersectionObserver for the whole page: every `.reveal` element gets
+ * the `.in` class once it scrolls into view. A MutationObserver picks up
+ * elements added later (e.g. after filtering projects).
  */
-export function useReveal(options = {}) {
-  const ref = useRef(null);
-
+export function useRevealAll() {
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      node.setAttribute('data-reveal', 'visible');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
       return undefined;
     }
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      node.setAttribute('data-reveal', 'visible');
-      return undefined;
-    }
-
-    node.setAttribute('data-reveal', 'pending');
-
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            node.setAttribute('data-reveal', 'visible');
-            observer.unobserve(node);
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: options.threshold ?? 0.12,
-        rootMargin: options.rootMargin ?? '0px 0px -36px 0px',
-      }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [options.rootMargin, options.threshold]);
+    const observeAll = (root = document) => {
+      root.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el));
+    };
+    observeAll();
 
-  return ref;
+    const mo = new MutationObserver((mutations) => {
+      mutations.forEach((m) =>
+        m.addedNodes.forEach((node) => {
+          if (node.nodeType !== 1) return;
+          if (node.classList.contains('reveal')) io.observe(node);
+          observeAll(node);
+        })
+      );
+    });
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true });
+
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
 }
