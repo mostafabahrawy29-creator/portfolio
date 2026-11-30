@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "vite build --mode ghpages && gh-pages -d dist -m \"deploy: portfolio production build\""
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

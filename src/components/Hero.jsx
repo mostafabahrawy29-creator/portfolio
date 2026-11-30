@@ -18,6 +18,8 @@ import {
 import { PROFILE, PROJECTS } from '../data/portfolioData';
 import { useCounter } from '../hooks/useCounter';
 
+const BASE = import.meta.env.BASE_URL;
+
 const ROLES = ['Junior Data Analyst', 'Machine Learning', 'Time-Series Forecasting', 'Statistical Modeling'];
 
 const STATS = [
@@ -143,8 +145,8 @@ export function Hero() {
                 <div className="portrait-ring" aria-hidden="true" />
                 <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]" style={{ background: 'var(--portrait-bg)' }}>
                   <img
-                    src="/portrait-560.webp"
-                    srcSet="/portrait-560.webp 560w, /portrait-960.webp 960w"
+                    src={`${BASE}portrait-560.webp`}
+                    srcSet={`${BASE}portrait-560.webp 560w, ${BASE}portrait-960.webp 960w`}
                     sizes="(min-width: 1024px) 420px, 80vw"
                     width="560"
                     height="560"

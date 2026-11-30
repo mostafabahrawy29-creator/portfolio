@@ -17,7 +17,7 @@ export const PROFILE = {
   emailHref: 'mailto:mostafabahrawy29@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/mostafa-tarek-mohamed-hassan-054283288',
   githubUrl: 'https://github.com/mostafabahrawy29-creator',
-  cvPath: '/cv.pdf',
+  cvPath: `${import.meta.env.BASE_URL}cv.pdf`,
   cvDownloadName: 'Mostafa_Tarek_CV.pdf',
   heroHeadline: 'Statistical rigor turned into deployed machine learning systems.',
   heroValueProp:
