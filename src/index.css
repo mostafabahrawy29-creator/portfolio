@@ -109,10 +109,19 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
+    transform var(--duration-base) var(--ease-out-expo),
     border-color var(--duration-fast) ease,
     box-shadow var(--duration-base) var(--ease-out-expo),
     background-color var(--duration-base) ease;
+}
+
+.surface-panel-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Hover physics act on inner card surface while preserving outer pointer box */
@@ -124,6 +133,8 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
     transform var(--duration-base) var(--ease-out-expo),
     border-color var(--duration-fast) ease,
@@ -210,9 +221,9 @@
 
 /* ==========================================================================
    Authored Motion Grammar:
-   - Scroll reveals (visible by default, progressive reveal on scroll)
-   - SVG trajectory path draw & interactive calibration crosshair
-   - Filter card stagger & toast arrival
+   - Hero staged entrance & scroll reveals
+   - Floating ambient background blobs (GPU-composited translate3d + scale)
+   - SVG trajectory path draw, filter card stagger & toast arrival
    ========================================================================== */
 
 [data-reveal] {
@@ -225,12 +236,42 @@
 
 [data-reveal='pending'] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
 }
 
 [data-reveal='visible'] {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Staggered child reveal inside revealed sections */
+[data-reveal='pending'] .reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal='visible'] .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-i, 0) * 65ms);
+}
+
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter-up 540ms var(--ease-out-expo) both;
 }
 
 @keyframes curve-draw {
@@ -251,16 +292,16 @@
 @keyframes card-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .filter-card-enter {
-  animation: card-enter 320ms var(--ease-out-expo) both;
+  animation: card-enter 360ms var(--ease-out-expo) both;
 }
 
 @keyframes toast-in {
@@ -276,6 +317,88 @@
 
 .toast-enter {
   animation: toast-in 240ms var(--ease-out-expo) both;
+}
+
+/* ==========================================================================
+   Floating Blobs — Viewport-wide ambient orbs tuned for Light & Dark modes
+   Purely GPU-composited transforms; paused off-tab & disabled on reduced-motion
+   ========================================================================== */
+
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  33%       { transform: translate3d(42px, -32px, 0) scale(1.09); }
+  66%       { transform: translate3d(-24px, 24px, 0) scale(0.94); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  33%       { transform: translate3d(-36px, 28px, 0) scale(1.07); }
+  66%       { transform: translate3d(28px, -22px, 0) scale(0.96); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50%       { transform: translate3d(26px, -30px, 0) scale(1.08); }
+}
+
+@keyframes blob-drift-4 {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50%       { transform: translate3d(-28px, -20px, 0) scale(1.06); }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(76px);
+  pointer-events: none;
+  will-change: transform;
+  transition: background-color 360ms ease;
+}
+
+.blob-1 {
+  width: clamp(320px, 38vw, 560px);
+  height: clamp(320px, 38vw, 560px);
+  background: var(--blob-1);
+  animation: blob-drift-1 16s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: clamp(280px, 32vw, 460px);
+  height: clamp(280px, 32vw, 460px);
+  background: var(--blob-2);
+  animation: blob-drift-2 20s ease-in-out infinite;
+}
+
+.blob-3 {
+  width: clamp(240px, 26vw, 380px);
+  height: clamp(240px, 26vw, 380px);
+  background: var(--blob-3);
+  animation: blob-drift-3 14s ease-in-out infinite;
+}
+
+.blob-4 {
+  width: clamp(260px, 28vw, 420px);
+  height: clamp(260px, 28vw, 420px);
+  background: var(--blob-4);
+  animation: blob-drift-4 18s ease-in-out infinite;
+}
+
+/* Avatar studio ring glow */
+@keyframes avatar-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0px var(--avatar-glow-inner),
+      0 0 26px 4px var(--avatar-glow-outer);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px var(--avatar-glow-inner),
+      0 0 42px 10px var(--avatar-glow-outer);
+  }
+}
+
+.avatar-ring {
+  animation: avatar-glow 4.2s ease-in-out infinite;
 }
 
 @keyframes pulse-ring {
@@ -297,8 +420,10 @@
   animation: pulse-ring 2.4s var(--ease-out-expo) infinite;
 }
 
-/* Pause ambient pulse when tab is hidden or offscreen */
-[data-page-hidden='true'] .availability-pulse {
+/* Pause ambient motion when tab is hidden */
+[data-page-hidden='true'] .availability-pulse,
+[data-page-hidden='true'] .blob,
+[data-page-hidden='true'] .avatar-ring {
   animation-play-state: paused;
 }
 
@@ -309,12 +434,16 @@
 
   [data-reveal],
   [data-reveal='pending'],
-  [data-reveal='visible'] {
+  [data-reveal='visible'],
+  [data-reveal='pending'] .reveal-item,
+  [data-reveal='visible'] .reveal-item {
     opacity: 1;
     transform: none;
     transition: opacity 150ms ease;
+    transition-delay: 0ms;
   }
 
+  .hero-enter,
   .specimen-curve-draw,
   .filter-card-enter,
   .toast-enter {
@@ -324,6 +453,7 @@
 
   .project-card-shell:hover .project-card-surface,
   .project-card-shell:focus-within .project-card-surface,
+  .surface-panel-interactive:hover,
   .tech-tag:hover,
   .btn-primary:hover,
   .btn-primary:active,
@@ -335,5 +465,13 @@
   .availability-pulse {
     animation: none;
     opacity: 0.35;
+  }
+
+  .blob-1,
+  .blob-2,
+  .blob-3,
+  .blob-4,
+  .avatar-ring {
+    animation: none;
   }
 }

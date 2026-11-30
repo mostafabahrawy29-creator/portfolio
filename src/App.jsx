@@ -78,7 +78,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative isolate min-h-screen flex flex-col">
+      {/* Ambient Floating Blobs Backdrop — Tuned for Light & Dark Modes */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="blob blob-1" style={{ top: '-12%', left: '-8%' }} />
+        <div className="blob blob-2" style={{ top: '14%', right: '-8%' }} />
+        <div className="blob blob-3" style={{ top: '54%', left: '12%' }} />
+        <div className="blob blob-4" style={{ bottom: '-12%', right: '8%' }} />
+      </div>
+
       {/* Skip Link for Keyboard & Screen Reader Users */}
       <a
         href="#main-content"

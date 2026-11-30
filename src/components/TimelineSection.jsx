@@ -34,14 +34,15 @@ export function TimelineSection() {
         </div>
 
         <ol className="relative mt-10 space-y-6">
-          {TIMELINE_ENTRIES.map((entry) => {
+          {TIMELINE_ENTRIES.map((entry, index) => {
             const isEducation = entry.kind === 'Education';
             const Icon = isEducation ? GraduationCap : Briefcase;
 
             return (
               <li
                 key={entry.id}
-                className="surface-panel rounded-2xl p-6 sm:p-7"
+                className="surface-panel surface-panel-interactive reveal-item rounded-2xl p-6 sm:p-7"
+                style={{ '--reveal-i': index }}
               >
                 <div className="grid gap-5 lg:grid-cols-12 lg:gap-8">
                   {/* Left Metadata Column */}

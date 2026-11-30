@@ -34,10 +34,11 @@ export function CertificationsSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Certification Providers */}
-          {CERTIFICATIONS.map((cert) => (
+          {CERTIFICATIONS.map((cert, index) => (
             <div
               key={cert.provider}
-              className="surface-panel rounded-2xl p-6 sm:p-7 lg:col-span-4"
+              className="surface-panel surface-panel-interactive reveal-item rounded-2xl p-6 sm:p-7 lg:col-span-4"
+              style={{ '--reveal-i': index }}
             >
               <div className="flex items-center gap-3">
                 <span
@@ -83,7 +84,10 @@ export function CertificationsSection() {
           ))}
 
           {/* Languages Card */}
-          <div className="surface-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-4">
+          <div
+            className="surface-panel surface-panel-interactive reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-4"
+            style={{ '--reveal-i': CERTIFICATIONS.length }}
+          >
             <div>
               <div className="flex items-center gap-3">
                 <span

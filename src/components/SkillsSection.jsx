@@ -40,12 +40,13 @@ export function SkillsSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {SKILL_GROUPS.map((group) => {
+          {SKILL_GROUPS.map((group, index) => {
             const Icon = GROUP_ICONS[group.id] ?? Code2;
             return (
               <div
                 key={group.id}
-                className="surface-panel flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                className="surface-panel surface-panel-interactive reveal-item flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                style={{ '--reveal-i': index }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">

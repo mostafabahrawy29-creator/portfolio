@@ -18,6 +18,7 @@ export function ProjectsSection({ onPendingDemo }) {
       : PROJECTS.filter((project) => project.categories.includes(activeCategory));
 
   // Compute responsive bento column span based on filtered project count
+  // Ensures zero orphan half-width rows across 1, 2, 3, 4, or 5+ projects
   const getLayoutProps = (index, total) => {
     if (total === 1) {
       return { spanClass: 'lg:col-span-6', isWide: true };
@@ -30,8 +31,14 @@ export function ProjectsSection({ onPendingDemo }) {
         ? { spanClass: 'lg:col-span-6', isWide: true }
         : { spanClass: 'lg:col-span-3', isWide: false };
     }
-    // 4-card editorial cadence: Full flagship -> 50/50 comparative pair -> Full case study
-    if (index === 0 || index === 3) {
+    if (total % 2 === 1) {
+      // Odd count (e.g., 5 projects): Full flagship + balanced 50/50 pairs
+      return index === 0
+        ? { spanClass: 'lg:col-span-6', isWide: true }
+        : { spanClass: 'lg:col-span-3', isWide: false };
+    }
+    // Even count >= 4 (e.g., 4 ML projects): Flagship + 50/50 pair + Full final case study
+    if (index === 0 || index === total - 1) {
       return { spanClass: 'lg:col-span-6', isWide: true };
     }
     return { spanClass: 'lg:col-span-3', isWide: false };

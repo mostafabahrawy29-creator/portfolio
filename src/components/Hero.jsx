@@ -25,14 +25,14 @@ export function Hero() {
 
   return (
     <section id="top" className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Core Narrative & Primary Actions */}
           <div className="lg:col-span-7">
             {/* Availability Status Badge */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="hero-enter flex flex-wrap items-center gap-3" style={{ animationDelay: '0ms' }}>
               <div
-                className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium"
+                className="inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-md"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-subtle)',
@@ -53,21 +53,64 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Identity Lockup */}
-            <p
-              className="font-display mt-6 text-lg font-semibold tracking-tight sm:text-xl"
-              style={{ color: 'var(--accent-primary)' }}
+            {/* Portrait & Identity Lockup */}
+            <div
+              className="hero-enter mt-6 flex items-center gap-4 sm:gap-5"
+              style={{ animationDelay: '70ms' }}
             >
-              {PROFILE.name} — {PROFILE.role}
-            </p>
+              <div className="relative h-[72px] w-[72px] shrink-0 sm:h-[84px] sm:w-[84px]">
+                <div
+                  className="avatar-ring relative h-full w-full overflow-hidden rounded-full p-[2.5px]"
+                  style={{
+                    backgroundColor: 'var(--bg-surface-solid)',
+                    border: '2px solid var(--accent-primary)',
+                  }}
+                >
+                  <img
+                    src="/avatar.jpg"
+                    alt={`${PROFILE.name} — ${PROFILE.role}`}
+                    className="h-full w-full rounded-full object-cover object-[50%_14%]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[2.5px] rounded-full"
+                    style={{ boxShadow: 'var(--avatar-vignette)' }}
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-0.5 bottom-0.5 h-3.5 w-3.5 rounded-full"
+                  style={{
+                    backgroundColor: 'var(--accent-verify)',
+                    border: '2.5px solid var(--bg-canvas)',
+                  }}
+                />
+              </div>
+
+              <div>
+                <p
+                  className="font-display text-lg font-bold tracking-tight sm:text-xl"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  {PROFILE.name}
+                </p>
+                <p
+                  className="font-display text-sm font-semibold tracking-tight sm:text-base"
+                  style={{ color: 'var(--accent-primary)' }}
+                >
+                  {PROFILE.role}
+                </p>
+              </div>
+            </div>
 
             {/* Commanding Display Headline */}
             <h1
-              className="font-display mt-2.5 font-bold tracking-[-0.032em]"
+              className="hero-enter font-display mt-5 font-bold tracking-[-0.032em]"
               style={{
-                fontSize: 'clamp(2.55rem, 5.1vw, 4.45rem)',
-                lineHeight: 1.03,
+                fontSize: 'clamp(2.5rem, 5vw, 4.35rem)',
+                lineHeight: 1.04,
                 color: 'var(--ink-primary)',
+                animationDelay: '130ms',
               }}
             >
               {PROFILE.heroHeadline}
@@ -75,14 +118,20 @@ export function Hero() {
 
             {/* Two-Sentence Quantitative Value Proposition */}
             <p
-              className="mt-5 max-w-[63ch] text-base leading-[1.65] sm:text-lg"
-              style={{ color: 'var(--ink-secondary)' }}
+              className="hero-enter mt-5 max-w-[63ch] text-base leading-[1.65] sm:text-lg"
+              style={{
+                color: 'var(--ink-secondary)',
+                animationDelay: '190ms',
+              }}
             >
               {PROFILE.heroValueProp}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div
+              className="hero-enter mt-8 flex flex-wrap items-center gap-3.5"
+              style={{ animationDelay: '240ms' }}
+            >
               <a
                 href="#projects"
                 className="btn-primary inline-flex items-center gap-2 rounded-xl px-5.5 py-3 text-sm font-semibold sm:text-base"
@@ -103,8 +152,11 @@ export function Hero() {
 
             {/* Direct Recruiter Links */}
             <div
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-sm"
-              style={{ borderColor: 'var(--border-subtle)' }}
+              className="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-6 text-sm"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                animationDelay: '280ms',
+              }}
             >
               <a
                 href={PROFILE.githubUrl}
@@ -150,12 +202,13 @@ export function Hero() {
           {/* Right Column: High-Contrast Quantitative Specimen Plate */}
           <aside
             aria-label="Verified quantitative portfolio highlights"
-            className="rounded-2xl border p-5 sm:p-6 lg:col-span-5"
+            className="hero-enter rounded-2xl border p-5 backdrop-blur-md sm:p-6 lg:col-span-5"
             style={{
               backgroundColor: 'var(--specimen-bg)',
               borderColor: 'var(--specimen-border)',
               color: 'var(--specimen-ink)',
               boxShadow: 'var(--shadow-specimen)',
+              animationDelay: '160ms',
             }}
           >
             {/* Specimen Header & Interactive View Toggle */}

@@ -122,13 +122,21 @@ export function ProjectCard({ project, spanClass, isWide, onPendingDemo }) {
             </p>
             <dl
               className={`mt-3 grid gap-2.5 ${
-                isWide ? 'grid-cols-1 sm:grid-cols-3 lg:grid-cols-1' : 'grid-cols-2'
+                isWide
+                  ? 'grid-cols-1 sm:grid-cols-3 lg:grid-cols-1'
+                  : project.metrics.length === 3
+                    ? 'grid-cols-2 sm:grid-cols-3'
+                    : 'grid-cols-2'
               }`}
             >
               {project.metrics.map((metric, idx) => (
                 <div
                   key={metric.label}
-                  className="metric-badge flex flex-col justify-between rounded-xl px-4 py-3"
+                  className={`metric-badge flex flex-col justify-between rounded-xl px-4 py-3 ${
+                    !isWide && project.metrics.length === 3 && idx === 2
+                      ? 'col-span-2 sm:col-span-1'
+                      : ''
+                  }`}
                 >
                   <dt className="font-body text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
                     {metric.label}
