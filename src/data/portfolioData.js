@@ -63,9 +63,9 @@ export const PROJECTS = [
       'Developed a SARIMA time-series model in Python and SAS, benchmarked against Holt-Winters seasonal state-space decomposition, with rigorous residual diagnostics and forecast-horizon evaluation.',
     stack: ['SARIMA', 'Holt-Winters', 'SAS', 'Python'],
     metrics: [
-      { label: 'MAPE', value: '0.83%' },
-      { label: 'RMSE', value: '178.38 MW' },
-      { label: 'Observations', value: '121,296 Hourly' },
+      { label: 'MAPE', value: '0.83%', countTo: 0.83, decimals: 2, suffix: '%' },
+      { label: 'RMSE', value: '178.38 MW', countTo: 178.38, decimals: 2, suffix: ' MW' },
+      { label: 'Observations', value: '121,296 Hourly', countTo: 121296, decimals: 0, suffix: '' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Energy-Consumption-Forecasting',
     liveDemoUrl: '', // TODO: paste deployed notebook / dashboard URL when published
@@ -85,12 +85,12 @@ export const PROJECTS = [
       'Trained class-balanced gradient-boosted ensembles (70% tuned XGBoost + 30% CatBoost) with 5-fold out-of-fold threshold optimization and TreeSHAP explainability.',
     stack: ['Python', 'XGBoost', 'CatBoost', 'Scikit-Learn', 'SHAP'],
     metrics: [
-      { label: 'Holdout AMS', value: '3.7644' },
-      { label: 'ROC-AUC', value: '0.9029' },
-      { label: 'Dataset', value: '250,000 Events' },
+      { label: 'Holdout AMS', value: '3.7644', countTo: 3.7644, decimals: 4, suffix: '' },
+      { label: 'ROC-AUC', value: '0.9029', countTo: 0.9029, decimals: 4, suffix: '' },
+      { label: 'Dataset', value: '250,000 Events', countTo: 250000, decimals: 0, suffix: '' },
     ],
-    githubUrl: 'https://github.com/mostafabahrawy29-creator',
-    liveDemoUrl: '', // TODO: paste GitHub repo link when published
+    githubUrl: 'https://github.com/mostafabahrawy29-creator/Higg',
+    liveDemoUrl: 'https://higgs-atlas-classifier.streamlit.app/',
   },
 
   // ─── 3 ───────────────────────────────────────────────────────────────────
@@ -107,9 +107,9 @@ export const PROJECTS = [
       'Benchmarked K-Means (k=4), Hierarchical (Ward), and DBSCAN clustering to identify customer personas (VIP Champions driving 64.14% of revenue) and deployed an interactive Streamlit BI dashboard.',
     stack: ['Python', 'Pandas', 'Scikit-Learn', 'Streamlit', 'Plotly'],
     metrics: [
-      { label: 'Transactions', value: '541,909' },
-      { label: 'VIP Revenue Share', value: '64.14%' },
-      { label: 'Net Revenue', value: '£8.74M' },
+      { label: 'Transactions', value: '541,909', countTo: 541909, decimals: 0, suffix: '' },
+      { label: 'VIP Revenue Share', value: '64.14%', countTo: 64.14, decimals: 2, suffix: '%' },
+      { label: 'Net Revenue', value: '£8.74M', countTo: 8.74, decimals: 2, prefix: '£', suffix: 'M' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/RFM-Customer-Segmentation',
     liveDemoUrl: '', // TODO: paste Streamlit Cloud URL when deployed
@@ -134,7 +134,7 @@ export const PROJECTS = [
       { label: 'RMSE', value: '$18,653' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Ames_Housing_Price_Prediction',
-    liveDemoUrl: '', // TODO: paste live notebook viewer URL when ready
+    liveDemoUrl: 'https://ameshousingpriceprediction.streamlit.app/',
   },
 
   // ─── 5 ───────────────────────────────────────────────────────────────────
@@ -156,7 +156,7 @@ export const PROJECTS = [
       { label: 'Features', value: '57 → 20' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/spam-base-KNN-classification',
-    liveDemoUrl: '', // TODO: paste interactive demo URL when available
+    liveDemoUrl: 'https://spam-base-knn-classification.streamlit.app/',
   },
 ];
 
