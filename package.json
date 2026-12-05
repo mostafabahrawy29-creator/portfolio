@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://mostafabahrawy29-creator.github.io/portfolio",
+  "homepage": "https://portfoliobahr.github.io/portfolio/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
