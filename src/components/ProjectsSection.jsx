@@ -82,11 +82,53 @@ function Metrics({ metrics, large = false }) {
   );
 }
 
-function FeaturedCard({ project }) {
+/** Renders a clean, clickable project cover preview above the card content. */
+function ProjectCover({ project, featured = false, eager = false }) {
+  if (!project.coverImage) return null;
+  const href = project.liveDemoUrl || project.githubUrl;
+  const isFigure = project.coverVariant === 'figure';
+  const actionLabel = project.liveDemoUrl
+    ? `Open live Streamlit demo for ${project.title}`
+    : `View ${project.title} repository on GitHub`;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={actionLabel}
+      className={`group/cover relative block overflow-hidden border-b focus-visible:!outline-offset-[-3px] ${
+        featured ? '' : 'aspect-[16/10]'
+      }`}
+      style={{
+        borderColor: 'var(--border)',
+        background: isFigure ? 'var(--portrait-bg)' : 'var(--surface-2)',
+      }}
+    >
+      <img
+        src={project.coverImage}
+        alt={project.coverAlt}
+        width={project.coverWidth}
+        height={project.coverHeight}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        className={`w-full transition-transform duration-500 group-hover/cover:scale-[1.02] ${
+          isFigure
+            ? 'h-auto max-h-[410px] object-contain p-3 sm:px-6 sm:py-5'
+            : 'h-full object-cover object-top'
+        }`}
+        style={{ transitionTimingFunction: 'var(--ease)' }}
+      />
+    </a>
+  );
+}
+
+function FeaturedCard({ project, eagerCover = false }) {
   const { icon: Icon, tone } = PROJECT_ICONS[project.id] ?? { icon: FolderGit2, tone: 'tone-primary' };
   return (
-    <article className="card card-hover card-in overflow-hidden p-6 sm:p-8 lg:col-span-2">
-      <div className="relative grid gap-8 lg:grid-cols-[1fr_260px] lg:gap-10">
+    <article className="card card-hover card-in overflow-hidden lg:col-span-2">
+      <ProjectCover project={project} featured eager={eagerCover} />
+      <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_260px] lg:gap-10">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className={`icon-tile ${tone} !h-12 !w-12`}>
@@ -134,40 +176,43 @@ function FeaturedCard({ project }) {
   );
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, eagerCover = false }) {
   const { icon: Icon, tone } = PROJECT_ICONS[project.id] ?? { icon: FolderGit2, tone: 'tone-primary' };
   return (
-    <article className="card card-hover card-in flex flex-col p-6 sm:p-7" style={{ '--d': index }}>
-      <div className="flex items-start justify-between gap-3">
-        <span className={`icon-tile ${tone}`}>
-          <Icon className="h-5 w-5" />
-        </span>
-        <div className="flex flex-wrap justify-end gap-1.5">
-          {project.categories.map((c) => (
-            <span key={c} className="chip !py-1 !text-[0.7rem]">{c}</span>
-          ))}
+    <article className="card card-hover card-in flex flex-col overflow-hidden" style={{ '--d': index }}>
+      <ProjectCover project={project} eager={eagerCover} />
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="flex items-start justify-between gap-3">
+          <span className={`icon-tile ${tone}`}>
+            <Icon className="h-5 w-5" />
+          </span>
+          <div className="flex flex-wrap justify-end gap-1.5">
+            {project.categories.map((c) => (
+              <span key={c} className="chip !py-1 !text-[0.7rem]">{c}</span>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <h3 className="mt-5 text-xl font-extrabold leading-snug">{project.title}</h3>
-      <p className="font-mono mt-2 text-[0.72rem] leading-relaxed" style={{ color: 'var(--primary)' }}>
-        {project.subtitle}
-      </p>
-      <p className="mt-4 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-2)' }}>
-        {project.problemAndScale}
-      </p>
-      <p className="mt-3 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-3)' }}>
-        {project.methodology}
-      </p>
+        <h3 className="mt-5 text-xl font-extrabold leading-snug">{project.title}</h3>
+        <p className="font-mono mt-2 text-[0.72rem] leading-relaxed" style={{ color: 'var(--primary)' }}>
+          {project.subtitle}
+        </p>
+        <p className="mt-4 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-2)' }}>
+          {project.problemAndScale}
+        </p>
+        <p className="mt-3 text-[0.92rem] leading-relaxed" style={{ color: 'var(--text-3)' }}>
+          {project.methodology}
+        </p>
 
-      <div className="mt-auto pt-6">
-        <Metrics metrics={project.metrics} />
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((s) => (
-            <li key={s} className="chip !py-1 !text-[0.72rem]">{s}</li>
-          ))}
-        </ul>
-        <ProjectLinks project={project} />
+        <div className="mt-auto pt-6">
+          <Metrics metrics={project.metrics} />
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {project.stack.map((s) => (
+              <li key={s} className="chip !py-1 !text-[0.72rem]">{s}</li>
+            ))}
+          </ul>
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );
@@ -224,9 +269,9 @@ export function ProjectsSection() {
         </div>
 
         <div key={filter} className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-          {featured && <FeaturedCard project={featured} />}
+          {featured && <FeaturedCard project={featured} eagerCover={filter !== 'All'} />}
           {rest.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i + 1} />
+            <ProjectCard key={p.id} project={p} index={i + 1} eagerCover={filter !== 'All'} />
           ))}
         </div>
       </div>

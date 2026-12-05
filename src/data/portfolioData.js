@@ -69,6 +69,12 @@ export const PROJECTS = [
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Energy-Consumption-Forecasting',
     liveDemoUrl: '', // TODO: paste deployed notebook / dashboard URL when published
+    coverImage: `${import.meta.env.BASE_URL}projects/energy-forecasting.png`,
+    coverAlt:
+      'SARIMA vs. Actual 1-week unseen hourly electricity consumption forecast chart (MW) with 95% confidence interval',
+    coverWidth: 1590,
+    coverHeight: 590,
+    coverVariant: 'figure',
   },
 
   // ─── 2 ───────────────────────────────────────────────────────────────────
@@ -91,6 +97,12 @@ export const PROJECTS = [
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Higg',
     liveDemoUrl: 'https://higgs-atlas-classifier.streamlit.app/',
+    coverImage: `${import.meta.env.BASE_URL}projects/higgs-classifier.png`,
+    coverAlt:
+      'Higgs Boson Classifier Streamlit dashboard showing 250,000 reference events, 34.27% signal ratio, and 56 engineered features',
+    coverWidth: 1024,
+    coverHeight: 640,
+    coverVariant: 'app',
   },
 
   // ─── 3 ───────────────────────────────────────────────────────────────────
@@ -112,7 +124,13 @@ export const PROJECTS = [
       { label: 'Net Revenue', value: '£8.74M', countTo: 8.74, decimals: 2, prefix: '£', suffix: 'M' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/RFM-Customer-Segmentation',
-    liveDemoUrl: '', // TODO: paste Streamlit Cloud URL when deployed
+    liveDemoUrl: 'https://rfm-retail-intelligence.streamlit.app/',
+    coverImage: `${import.meta.env.BASE_URL}projects/rfm-intelligence.png`,
+    coverAlt:
+      'Global Retail Store Intelligence Streamlit dashboard showing £8.73M+ net revenue, 18,402 orders, 4,334 customers, and interactive world map',
+    coverWidth: 1024,
+    coverHeight: 640,
+    coverVariant: 'app',
   },
 
   // ─── 4 ───────────────────────────────────────────────────────────────────
@@ -126,15 +144,21 @@ export const PROJECTS = [
     problemAndScale:
       'Built a modular ML regression pipeline (ColumnTransformer, domain composite features, Mutual Information selection) across 1,460 homes, benchmarking 6 Optuna-tuned models (Ridge, SVR, KNN, XGBoost, LightGBM, CatBoost).',
     methodology:
-      'Selected L2-regularized Ridge Regression as the top model with minimal 0.0228 overfitting gap, achieving 0.9239 Test R² and 0.1138 Log-RMSE ($18,653 RMSE).',
+      'Selected L2-regularized Ridge Regression as the top model, achieving 0.9236 Test R² and 0.1140 Log-RMSE ($18,726 RMSE).',
     stack: ['Python', 'Scikit-Learn', 'XGBoost', 'CatBoost', 'LightGBM', 'Optuna'],
     metrics: [
-      { label: 'Test R²', value: '0.9239' },
-      { label: 'Log-RMSE', value: '0.1138' },
-      { label: 'RMSE', value: '$18,653' },
+      { label: 'Test R²', value: '0.9236' },
+      { label: 'Log-RMSE', value: '0.1140' },
+      { label: 'RMSE', value: '$18,726' },
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/Ames_Housing_Price_Prediction',
     liveDemoUrl: 'https://ameshousingpriceprediction.streamlit.app/',
+    coverImage: `${import.meta.env.BASE_URL}projects/ames-housing.png`,
+    coverAlt:
+      'Ames Housing Price Prediction Streamlit dashboard showing 1,460 properties, 0.9236 Test R², $18,726 RMSE, and 6-model benchmark table',
+    coverWidth: 1024,
+    coverHeight: 640,
+    coverVariant: 'app',
   },
 
   // ─── 5 ───────────────────────────────────────────────────────────────────
@@ -157,6 +181,12 @@ export const PROJECTS = [
     ],
     githubUrl: 'https://github.com/mostafabahrawy29-creator/spam-base-KNN-classification',
     liveDemoUrl: 'https://spam-base-knn-classification.streamlit.app/',
+    coverImage: `${import.meta.env.BASE_URL}projects/spambase-knn.png`,
+    coverAlt:
+      'Spambase Email Classification Streamlit dashboard showing 4,601 emails, 92.51% Top-20 accuracy, and KNN benchmark table',
+    coverWidth: 1024,
+    coverHeight: 640,
+    coverVariant: 'app',
   },
 ];
 
